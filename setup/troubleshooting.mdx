@@ -150,8 +150,15 @@ Domain document root not pointing to the `public` directory, missing files, inco
             try_files $uri $uri/ /index.php$is_args$query_string;
         }
         
-        # Pass PHP scripts to FastCGI server
-        location ~ \.php$ {
+        # Never run scripts from the uploads directory
+        location ^~ /uploads/ {
+            location ~* \.(php\d?|phtml|phar|pht|cgi|pl)$ {
+                deny all;
+            }
+        }
+        
+        # Pass only the front controller to the FastCGI server
+        location = /index.php {
             include snippets/fastcgi-php.conf;
             
             # Fix for PHP files downloading instead of execute
@@ -166,6 +173,11 @@ Domain document root not pointing to the `public` directory, missing files, inco
             fastcgi_connect_timeout 300s;
             fastcgi_send_timeout 300s;
             fastcgi_read_timeout 300s;
+        }
+        
+        # Any other PHP file is not found
+        location ~ \.php$ {
+            return 404;
         }
         
         # Deny access to .htaccess files, if Apache's document root
@@ -184,6 +196,10 @@ Domain document root not pointing to the `public` directory, missing files, inco
     - `/run/php/php8.2-fpm.sock` (version-specific)
     - `/var/run/php/php8.2-fpm.sock` (alternative path)
     </Note>
+    
+    <Warning>
+    `index.php` is Aikeedo's only PHP entry point. Don't pass every `.php` file to PHP-FPM with a generic `location ~ \.php$` block. Keep the `/uploads/` rule so a file in the uploads directory is never run as a script.
+    </Warning>
   </Tab>
   
   <Tab title="Apache">
