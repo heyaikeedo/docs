@@ -209,8 +209,10 @@ that ships with Aikeedo, with:
 
 - **Enable toggle** — enabled languages appear in the language switcher and can
   be chosen by your users.
-- **Default language** — what a visitor sees before they pick one themselves.
-  Only an enabled language can be the default.
+- **Default language** — the fallback when none of a visitor's browser
+  languages is enabled. It does not override the browser language; see
+  [How the language is chosen](#how-the-language-is-chosen). Only an enabled
+  language can be the default.
 - **Completion** — how much of the app and admin interface is translated for
   each language.
 
@@ -377,6 +379,30 @@ whole catalog, so pages stay small.
 
 ## User language selection
 
+### How the language is chosen
+
+On every request, Aikeedo goes through this list and uses the first language
+that is enabled in **Settings → Languages**:
+
+1. **The language in the URL**, such as `/de-DE/…`
+2. **The signed-in user's language**, set in their account settings
+3. **The language last picked in the language switcher**, remembered in a
+   cookie for a year
+4. **The visitor's browser languages**, in the browser's order of preference
+5. **The default language**
+
+A browser language matches an enabled language with the same language part, so
+a browser asking for `de` gets `de-DE` when that is enabled.
+
+<Note>
+  The default language comes last. A new visitor whose browser asks for a
+  language you have enabled sees that language, not the default. English is
+  the language most browsers ask for, so with English enabled, many visitors
+  will see English even when another language is the default.
+</Note>
+
+To make every new visitor start in one language, enable only that language.
+
 ### For signed-in users
 
 <Steps>
@@ -432,6 +458,12 @@ as a globe icon or the current language code in the top-right corner.
   <Accordion title="A language does not appear in the switcher" icon="globe">
     Check that it is enabled in **Settings → Languages**, then clear the
     application cache.
+  </Accordion>
+
+  <Accordion title="New visitors don't see the default language" icon="language">
+    The visitor's browser language comes before the default language. If their
+    browser asks for a language you have enabled, such as English, they see
+    that language. See [How the language is chosen](#how-the-language-is-chosen).
   </Accordion>
 
   <Accordion title="The translator says a string was left untranslated" icon="circle-x">
