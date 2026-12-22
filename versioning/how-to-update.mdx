@@ -92,6 +92,7 @@ Follow these steps to update your Aikeedo installation:
    - After the files are uploaded and unpacked, the page shows "Finishing the update" while it runs the database migrations, reinstalls plugins, rebuilds translations and clears the cache.
    - If this step stops, click "Try again".
    - Until the update is finished, every admin page opens the Update page, and cron skips its tasks. The update finishes as soon as you open the Update page.
+   - If a database migration fails, the page names it and its error. A failed data migration doesn't stop the update: the **Status** page shows **Database update failed** until the migration passes. See [Troubleshooting](#troubleshooting).
 
 <Warning>
   The update process may take several minutes to complete. Do not close your
@@ -118,8 +119,9 @@ After the update process completes:
 
 If you encounter any issues during or after the update:
 
-1. Review the update logs (if available) for any error messages.
-2. Ensure all [server requirements](/overview/server-requirements) are still met after the update.
+1. Open the **Status** page. If a migration failed, **Database update failed** names it and shows its error. Fix the cause, then open the **Update** page to run it again. See [Database update failed](/setup/system-health#common-fixes).
+2. Check the newest `var/log/error-*.log` file for the full error.
+3. Ensure all [server requirements](/overview/server-requirements) are still met after the update.
 
 ## Staying Informed
 

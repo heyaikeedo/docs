@@ -47,7 +47,7 @@ The report holds no keys or passwords.
 | Check | Problems it reports |
 | --- | --- |
 | **PHP** | **Upgrade PHP**, **Plan a PHP upgrade**, **Newer PHP than tested**, **Cron runs a different PHP**. See [PHP version policy](/overview/server-requirements#php-version-policy). |
-| **Server** | **Debug mode is on**, **Encryption key missing**, **File uploads are off**, **Low disk space**, **Low memory limit**, **Missing PHP extensions**, **OPcache is off**, **Small upload limit**. |
+| **Server** | **Database update failed**, **Debug mode is on**, **Encryption key missing**, **File uploads are off**, **Low disk space**, **Low memory limit**, **Missing PHP extensions**, **OPcache is off**, **Small upload limit**. |
 | **Site and email** | **Site address not set**, **Site doesn't use HTTPS**, **Email isn't set up**, **SMTP server not set**. |
 | **Cron** | **Cron job isn't set up**, **Cron job stopped**, **Scheduled tasks are failing**. |
 | **Queue** | **Failed background jobs**. |
@@ -60,6 +60,9 @@ Plugins can add checks of their own.
 ### Common fixes
 
 <AccordionGroup>
+  <Accordion title="Database update failed">
+    A migration failed during an update, so the database isn't fully up to date. The alert names the migration and its error, and the full error is in the newest `var/log/error-*.log`. Fix the cause, then click **Fix** on the alert or open the **Update** page: the failed migration runs again, and the alert clears once it passes. Migrations after it wait until then.
+  </Accordion>
   <Accordion title="Cron job isn't set up or stopped">
     Add the cron job to run every minute. **Settings → System → Queue** shows its status and the exact command to use. See [Setting Up the Cron Job](/setup/initial-setup#setting-up-the-cron-job).
   </Accordion>
