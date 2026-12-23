@@ -107,12 +107,13 @@ Runs the scheduled tasks that are due, without working the queue. `cron.php` doe
 
 ### `app:update`
 
-Unpacks an update archive. It only backs up the files the installation keeps, extracts the release over the installation, and resets OPcache so the next request doesn't run cached copies of the old files. It then starts `app:update:finalize` in a new PHP process, which loads only the new code.
+Unpacks an update archive. First it checks that the server meets what the archive requires: PHP version and extensions, installed version, database version, free disk space and writable folders. If any check fails, it lists every failure and changes nothing. Otherwise it backs up only the files the installation keeps, extracts the release over the installation, and resets OPcache so the next request doesn't run cached copies of the old files. It then starts `app:update:finalize` in a new PHP process, which loads only the new code.
 
 | Argument or option | Purpose |
 | --- | --- |
 | `file` | Path to the update archive |
 | `--unpack-only` | Stop after unpacking, and finish later with `app:update:finalize` |
+| `--skip-checks` | Skip the checks that the server meets what the update requires. For support use only. |
 
 If the finishing step fails, the files are unpacked but the update isn't finished, and the command says so. Most installations update through the admin panel, which runs the same process. See [How to update](/versioning/how-to-update).
 
