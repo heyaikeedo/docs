@@ -52,6 +52,14 @@ Configuration comes from three places, with different lifetimes and audiences.
 | `LOG_MAX_FILES`, `LOG_ERROR_MAX_FILES` | How many rotated log files to keep. |
 | `COMPOSER_HOME` | Composer's home directory, used when installing plugins. |
 
+### Limits
+
+| Variable | Purpose |
+| --- | --- |
+| `PASSWORD_RECOVERY_MAX_PER_EMAIL`, `PASSWORD_RECOVERY_EMAIL_WINDOW` | Password reset requests allowed per email address, and the window in seconds. Default 3 every 900 seconds. |
+| `PASSWORD_RECOVERY_MAX_PER_IP`, `PASSWORD_RECOVERY_IP_WINDOW` | Password reset requests allowed per IP address, and the window in seconds. Default 10 every 3600 seconds. |
+| `AI_MAX_TOOL_ROUNDS` | Rounds of tool calls one chat reply can take before the model is asked to answer. Default 20. |
+
 Read them with the global helper, which takes a default:
 
 ```php

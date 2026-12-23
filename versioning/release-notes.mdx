@@ -11,6 +11,61 @@ description: Learn about the latest changes, breaking updates, and migration ins
   releases.
 </Note>
 
+## v5.3.2
+
+v5.3.2 checks the server before an update changes any files, shows failed update migrations instead of hiding them, limits password reset requests, and caps how many rounds of tool use one chat reply can take.
+
+<Warning>
+  **Install v5.3.2 before Aikeedo 6.** Aikeedo 6 needs PHP 8.4 or newer, and
+  an update is checked by the version your site already runs. From 5.3.2
+  on, a site on an older PHP version refuses the Aikeedo 6 package and keeps
+  running, instead of unpacking files it can't run. See
+  [PHP version policy](/overview/server-requirements#php-version-policy).
+</Warning>
+
+The standard update process works and nothing needs to be done after updating.
+
+### Changes to be aware of in v5.3.2
+
+#### Updates check the server first
+
+Before an update backs up or replaces any file, Aikeedo checks that your server can run the new version. It reads what the package requires and checks:
+
+- The PHP version and PHP extensions.
+- The installed Aikeedo version, for packages that must be installed in steps.
+- The database version.
+- Free disk space for the unpacked files.
+- That the web server can write to the folders the update replaces.
+
+If a check fails, the **Update** page shows **This server can't run this update**, lists every failure, and links to [Server Requirements](/overview/server-requirements). Nothing is changed. Fix the failures on the server, then install the update again. The `app:update` [console command](/development/core/console-commands) runs the same checks.
+
+These checks start with the update after 5.3.2: the 5.3.2 package itself is checked the old way.
+
+#### Failed update migrations are shown
+
+Before 5.3.2, a data migration that failed during an update was skipped without a word, and the migrations after it never ran. Now the failure is written to the log and stops the run there. The **Status** page shows **Database update failed** with the migration's version and error until it passes: fix the cause, then open the **Update** page to run it again. A failed schema migration names its version on the **Update** page. See [Database update failed](/setup/system-health#common-fixes).
+
+#### Password reset requests are limited
+
+The **Password recovery** page accepts 3 requests per email address every 15 minutes and 10 requests per IP address every hour. Past either limit, it shows **Too many password reset requests. Please try again later.**
+
+The page also no longer says whether an address has an account. Every request gets the same answer: *If that address has an account, we have sent it a link to reset the password.*
+
+To change the limits, set these in `.env`:
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PASSWORD_RECOVERY_MAX_PER_EMAIL` | `3` | Requests per email address in each window |
+| `PASSWORD_RECOVERY_EMAIL_WINDOW` | `900` | Length of the email address window, in seconds |
+| `PASSWORD_RECOVERY_MAX_PER_IP` | `10` | Requests per IP address in each window |
+| `PASSWORD_RECOVERY_IP_WINDOW` | `3600` | Length of the IP address window, in seconds |
+
+#### Tool use in one chat reply is capped
+
+When a model calls tools in chat, such as searching attached files or the web, each round of calls sends the whole conversation to the provider again. A model stuck repeating the same search could run up hundreds of rounds, and their cost, for one reply. A reply now gets up to 20 rounds of tool calls. Calls the model asks for together count as one round. After the last round, the model is told the limit is reached and answers from what it has found. Searches of attached files also no longer return excerpts an earlier search in the conversation already returned.
+
+To change the limit, set `AI_MAX_TOOL_ROUNDS` in `.env`.
+
 ## v5.3
 
 v5.3 brings credit pricing: you set credits per US dollar and a markup once, and every model is priced from what its provider charges you. It adds a Models page where you add your own models, hub models from fal.ai and WaveSpeed, and several providers per model, a Pricing page for users, a system health check with a guided setup, and upgrade prompts when users reach a limit. Luma moves to its Agents API with Ray 3.2 and Uni-1.
