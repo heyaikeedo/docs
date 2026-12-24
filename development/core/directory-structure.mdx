@@ -19,7 +19,6 @@ aikeedo/
 ├── public/              # web root
 ├── resources/           # templates, email templates, frontend sources, static files
 ├── src/                 # application code
-├── tests/               # test suites
 ├── var/                 # runtime files: cache, logs, temporary data
 ├── vendor/              # Composer dependencies
 ├── .env                 # environment configuration
@@ -122,10 +121,9 @@ See [Extending Aikeedo](/development/extending-aikeedo) for what that means in p
 
 | File | Tool |
 | --- | --- |
-| `phpstan.neon.dist` | Static analysis |
+| `phpstan.neon.dist`, `phpstan-baseline.neon` | Static analysis, and the known errors it skips |
 | `phpcs.xml.dist` | Coding standard |
 | `phpmd.xml` | Mess detection |
-| `phpunit.xml` | Tests |
 | `vite.config.mjs`, `package.json` | Frontend build |
 
 ## Related

@@ -11,6 +11,31 @@ description: Learn about the latest changes, breaking updates, and migration ins
   releases.
 </Note>
 
+## v6.0
+
+### Upgrading to v6.0
+
+1. Install [v5.3.2](#v5-3-2) if your site runs an older version. From 5.3.2 on, Aikeedo checks your server before an update and refuses a package it can't run.
+2. Switch your site and your cron job to PHP 8.4.1 or newer. We recommend PHP 8.5. Aikeedo 5.3 runs on both, so your site keeps working in between. See [Upgrading PHP](/overview/server-requirements#upgrading-php).
+3. Back up your files and database.
+4. Follow the [standard update process](/versioning/how-to-update).
+
+### Changes to be aware of in v6.0
+
+#### PHP 8.4.1 is the minimum
+
+Aikeedo 6 doesn't run on PHP 8.2, 8.3 or 8.4.0. See [PHP version policy](/overview/server-requirements#php-version-policy).
+
+#### Short sign-in secrets
+
+`JWT_TOKEN` in `.env` signs your users' sign-ins, and should be at least 32 characters long. The installer writes 32, so this affects you only if you set a shorter one yourself.
+
+With a shorter one, everyone has to sign in again once after the update, including you. If that happens before the update has finished, sign in and open the **Update** page to finish it. The **Status** page then shows **Weak sign-in secret** until you set a longer value. See [Weak sign-in secret](/setup/system-health#common-fixes).
+
+#### Plugins that use shared libraries
+
+Aikeedo 6 ships new major versions of some libraries that plugins can use, including Symfony 8 and `firebase/php-jwt` 7. A plugin whose Composer constraints allow only the older versions can't be installed. `firebase/php-jwt` 7 also refuses HS256 secrets shorter than 32 bytes.
+
 ## v5.3.2
 
 v5.3.2 checks the server before an update changes any files, shows failed update migrations instead of hiding them, limits password reset requests, and caps how many rounds of tool use one chat reply can take.

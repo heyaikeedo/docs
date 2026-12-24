@@ -28,7 +28,7 @@ If none match, the request continues unauthenticated, and a later middleware dec
 
 | Property | Value |
 | --- | --- |
-| Algorithm | HS256, signed with the `JWT_TOKEN` secret |
+| Algorithm | HS256, signed with the `JWT_TOKEN` secret, which should be at least 32 characters |
 | Claims | `sub`, `iat`, `jti`, `exp`, plus `is_admin`, `email`, `first_name`, `last_name` and `avatar` |
 | Default lifetime | 24 hours |
 | Remembered lifetime | 30 days |

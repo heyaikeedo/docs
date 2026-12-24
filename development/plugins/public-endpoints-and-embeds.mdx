@@ -218,7 +218,7 @@ Payment gateways have a dedicated webhook route and interface. See [Payment webh
 
 Some public features need to recognize the same visitor across requests without an Aikeedo account, such as a guest's saved progress. Aikeedo has no built-in visitor identity for this, so issue your own token:
 
-- Sign it with a secret your plugin owns, scope it to your feature, and give it a short lifetime. The app ships `firebase/php-jwt` if you want JWTs.
+- Sign it with a secret your plugin owns, scope it to your feature, and give it a short lifetime. The app ships `firebase/php-jwt` 7 if you want JWTs. It refuses HS256 secrets shorter than 32 bytes.
 - Verify it in your own middleware, and attach what it proves to the request.
 - Only issue a token for something the caller proved. Creating a fresh identity is safe; returning a token for an identifier the caller merely supplied lets anyone impersonate anyone.
 
