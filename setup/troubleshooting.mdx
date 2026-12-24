@@ -193,8 +193,8 @@ Domain document root not pointing to the `public` directory, missing files, inco
     
     Adjust the `fastcgi_pass` socket path to match your PHP-FPM configuration. Common locations:
     - `/run/php/php-fpm.sock` (generic)
-    - `/run/php/php8.2-fpm.sock` (version-specific)
-    - `/var/run/php/php8.2-fpm.sock` (alternative path)
+    - `/run/php/php8.5-fpm.sock` (version-specific)
+    - `/var/run/php/php8.5-fpm.sock` (alternative path)
     </Note>
     
     <Warning>
@@ -373,7 +373,7 @@ PHP configuration issues, incorrect file permissions, or insufficient server res
 </Step>
 
 <Step title="Verify PHP Version">
-  Ensure you're running PHP 8.2 or later:
+  Ensure you're running PHP 8.4.1 or later:
   
   ```bash
   php -v
@@ -406,10 +406,10 @@ PHP configuration issues, incorrect file permissions, or insufficient server res
   If using PHP-FPM:
   
   ```bash
-  sudo systemctl restart php8.2-fpm
+  sudo systemctl restart php8.5-fpm
   ```
   
-  Replace `8.2` with your PHP version.
+  Replace `8.5` with your PHP version.
 </Step>
 
 <Step title="Increase PHP Memory Limit">
@@ -623,7 +623,7 @@ Most commonly a backend PHP error that's preventing the request from completing.
   1. **Locate your PHP error log** (common locations):
      ```bash
      # PHP-FPM
-     /var/log/php8.2-fpm.log
+     /var/log/php8.5-fpm.log
      # or check php.ini for error_log location
      # You can find it with: php -i | grep error_log
      ```

@@ -47,7 +47,7 @@ The report holds no keys or passwords.
 | Check | Problems it reports |
 | --- | --- |
 | **PHP** | **Upgrade PHP**, **Plan a PHP upgrade**, **Newer PHP than tested**, **Cron runs a different PHP**. See [PHP version policy](/overview/server-requirements#php-version-policy). |
-| **Server** | **Database update failed**, **Debug mode is on**, **Encryption key missing**, **File uploads are off**, **Low disk space**, **Low memory limit**, **Missing PHP extensions**, **OPcache is off**, **Small upload limit**. |
+| **Server** | **Database update failed**, **Debug mode is on**, **Encryption key missing**, **File uploads are off**, **Low disk space**, **Low memory limit**, **Missing PHP extensions**, **OPcache is off**, **Small upload limit**, **Weak sign-in secret**. |
 | **Site and email** | **Site address not set**, **Site doesn't use HTTPS**, **Email isn't set up**, **SMTP server not set**. |
 | **Cron** | **Cron job isn't set up**, **Cron job stopped**, **Scheduled tasks are failing**. |
 | **Queue** | **Failed background jobs**. |
@@ -77,5 +77,14 @@ Plugins can add checks of their own.
   </Accordion>
   <Accordion title="Encryption key missing">
     Run `php bin/console app:generate-key`, then back the key up with your database. See [Connectors](/advanced/connectors#encryption-key).
+  </Accordion>
+  <Accordion title="Weak sign-in secret">
+    `JWT_TOKEN` in `.env` is shorter than 32 characters, which makes sign-ins easier to forge. Generate a new value:
+
+    ```bash
+    openssl rand -hex 32
+    ```
+
+    Set `JWT_TOKEN` to the result. Everyone, including you, has to sign in again.
   </Accordion>
 </AccordionGroup>

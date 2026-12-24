@@ -1,6 +1,6 @@
 ---
 title: Server Requirements
-description: 'Complete server requirements for Aikeedo installation including PHP 8.2+ (8.5 recommended), the PHP version policy, MySQL 8.0+, required extensions, and recommended hosting specifications.'
+description: 'Complete server requirements for Aikeedo installation including PHP 8.4.1+ (8.5 recommended), the PHP version policy, MySQL 8.0+, required extensions, and recommended hosting specifications.'
 ---
 
 This guide outlines the necessary components and configurations to ensure your server is ready to host Aikeedo efficiently.
@@ -13,7 +13,7 @@ Aikeedo requires up-to-date versions of PHP and MySQL to ensure optimal performa
 
 <CardGroup cols={2}>
   <Card title="PHP Version" icon="brand-php">
-    8.2 or later. 8.5 recommended
+    8.4.1 or later. 8.5 recommended
   </Card>
   <Card title="MySQL Version" icon="database">
     8.0 or later
@@ -26,13 +26,14 @@ Aikeedo requires up-to-date versions of PHP and MySQL to ensure optimal performa
 
 ### PHP version policy
 
-Aikeedo 5.3 runs on PHP 8.2 to 8.5 and is tested up to PHP 8.5, which we recommend. **Aikeedo 6 will need PHP 8.4 or newer**, with 8.5 recommended.
+**Aikeedo 6 needs PHP 8.4.1 or newer.** It is tested up to PHP 8.5, which we recommend. PHP 8.4.0 is too old: the libraries Aikeedo uses need 8.4.1.
+
+Still on Aikeedo 5.3? It runs on PHP 8.2 to 8.5, so you can switch PHP first and update Aikeedo afterwards. See [Upgrading to v6.0](/versioning/release-notes#upgrading-to-v6-0).
 
 Each PHP version gets security fixes for a limited time. These dates come from [php.net](https://www.php.net/supported-versions.php):
 
 | PHP version | Security fixes until |
 | --- | --- |
-| 8.1 | December 31, 2025 |
 | 8.2 | December 31, 2026 |
 | 8.3 | December 31, 2027 |
 | 8.4 | December 31, 2028 |
@@ -40,8 +41,8 @@ Each PHP version gets security fixes for a limited time. These dates come from [
 
 Aikeedo checks the PHP version your site and your cron job run on. The admin dashboard and the **Status** page show:
 
-- **Upgrade PHP** when the version is no longer supported.
-- **Plan a PHP upgrade** when the version is older than 8.4, or within 90 days of the end of its security fixes.
+- **Upgrade PHP** when the version is older than 8.4.1 or no longer gets security fixes.
+- **Plan a PHP upgrade** when the version is within 90 days of the end of its security fixes.
 - **Newer PHP than tested** when the version is newer than the one Aikeedo is tested with.
 - **Cron runs a different PHP** when the cron job uses a different PHP version from your site.
 
