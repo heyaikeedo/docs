@@ -58,8 +58,9 @@ Configuration comes from three places, with different lifetimes and audiences.
 | --- | --- |
 | `PASSWORD_RECOVERY_MAX_PER_EMAIL`, `PASSWORD_RECOVERY_EMAIL_WINDOW` | Password reset requests allowed per email address, and the window in seconds. Default 3 every 900 seconds. |
 | `PASSWORD_RECOVERY_MAX_PER_IP`, `PASSWORD_RECOVERY_IP_WINDOW` | Password reset requests allowed per IP address, and the window in seconds. Default 10 every 3600 seconds. |
-| `SIGN_IN_MAX_PER_EMAIL`, `SIGN_IN_EMAIL_WINDOW` | Wrong passwords allowed per email address, and the window in seconds. Default 10 every 900 seconds. A successful sign-in or a password reset clears the count. |
-| `SIGN_IN_MAX_PER_IP`, `SIGN_IN_IP_WINDOW` | Wrong passwords allowed per IP address, and the window in seconds. Default 30 every 900 seconds. |
+| `SIGN_IN_MAX_PER_EMAIL` | Wrong passwords allowed per email address every 15 minutes. Default 10. A successful sign-in or a password reset clears the count. |
+| `SIGN_IN_MAX_PER_IP` | Wrong passwords allowed per IP address every 15 minutes. Default 30. |
+| `SIGN_UP_MAX_PER_IP` | Sign-up requests allowed per IP address every hour. Default 10. Raise it where many users share one address. |
 | `AI_MAX_TOOL_ROUNDS` | Rounds of tool calls one chat reply can take before the model is asked to answer. Default 20. |
 
 ### Security headers
