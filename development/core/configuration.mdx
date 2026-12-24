@@ -58,9 +58,41 @@ Configuration comes from three places, with different lifetimes and audiences.
 | --- | --- |
 | `PASSWORD_RECOVERY_MAX_PER_EMAIL`, `PASSWORD_RECOVERY_EMAIL_WINDOW` | Password reset requests allowed per email address, and the window in seconds. Default 3 every 900 seconds. |
 | `PASSWORD_RECOVERY_MAX_PER_IP`, `PASSWORD_RECOVERY_IP_WINDOW` | Password reset requests allowed per IP address, and the window in seconds. Default 10 every 3600 seconds. |
+| `SIGN_IN_MAX_PER_EMAIL` | Wrong passwords allowed per email address every 15 minutes. Default 10. A successful sign-in or a password reset clears the count. |
+| `SIGN_IN_MAX_PER_IP` | Wrong passwords allowed per IP address every 15 minutes. Default 30. |
+| `SIGN_UP_MAX_PER_IP` | Sign-up requests allowed per IP address every hour. Default 10. Raise it where many users share one address. |
 | `AI_MAX_TOOL_ROUNDS` | Rounds of tool calls one chat reply can take before the model is asked to answer. Default 20. |
 
-Read them with the global helper, which takes a default:
+### Security headers
+
+Pages and API responses carry `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options: SAMEORIGIN`. Requests over HTTPS also get `Strict-Transport-Security`, and pages get a Content Security Policy (CSP).
+
+| Variable | Purpose |
+| --- | --- |
+| `CSP_MODE` | `report-only` (default) logs what the policy would block in the browser console and blocks nothing. `enforce` blocks it. `off` sends no policy. |
+| `CSP_POLICY` | Replaces the whole built-in policy. |
+| `HSTS_MAX_AGE` | How long, in seconds, browsers refuse to open the site over plain HTTP after an HTTPS visit. Default 2592000 (30 days). `0` tells them to forget it. |
+
+The built-in policy allows any HTTPS source and inline scripts, so plugins, themes and script tags keep working. It blocks plain-HTTP sources, plugin objects, and other sites showing the app in a frame. It doesn't stop inline scripts injected into a page.
+
+<Tip>
+  Before you set `CSP_MODE=enforce`, open your main pages and check the browser console for policy reports. Images saved with an `http://` address, for example from before the site moved to HTTPS, are a common one.
+</Tip>
+
+The headers come from `SecurityHeadersMiddleware`, which every handler that extends `AbstractRequestHandler` gets, including those built on the `App`, `Admin` and `Api` base classes. A handler that doesn't extend it sends none of them, so other sites can show its pages in a frame.
+
+A route's own headers are never overwritten. To let other sites show a page that has the middleware in a frame, send a policy with `frame-ancestors` from its request handler:
+
+```php
+return new ViewResponse(
+    '@acme-widget/embed.twig',
+    $data,
+    StatusCode::OK,
+    ['Content-Security-Policy' => 'frame-ancestors *']
+);
+```
+
+Read any environment variable with the global helper, which takes a default:
 
 ```php
 $environment = env('ENVIRONMENT', 'prod');
