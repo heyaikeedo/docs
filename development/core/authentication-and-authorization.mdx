@@ -96,8 +96,32 @@ if (!self::grants($preset, $workspace)) {
 | `POST /api/auth/basic` | Email and password sign-in |
 | `POST /api/auth/two-factor` | Second step, for accounts with two-factor authentication |
 | `POST /api/auth/signup` | Registration |
+| `POST /api/auth/signup/complete` | Last step of a registration through single sign-on, when consent or a name is missing |
 | `POST /api/auth/recovery/...` | Password recovery |
 | `GET /auth/{provider}` | Single sign-on callback |
+
+### Consent at sign-up
+
+When the admin [requires consent](/authentication/accounts-settings#consent-at-sign-up), `POST /api/auth/signup` needs these fields as well:
+
+| Field | Required when |
+| --- | --- |
+| `accept_policies` | **Require accepting the policies** is on, and at least one policy has content |
+| `data_consent` | **Require data processing consent** is on |
+
+Send `1` or `true` for each. Without them the request fails with a `400` whose `param` names the field, and no account is created. If you override `templates/auth/signup.twig`, include `/snippets/signup-consent.twig` in the form.
+
+A new user who comes from an identity provider sees a page with the checkboxes first. The page sends the same fields to `POST /api/auth/signup/complete`, with a `token` that is valid for 10 minutes. If the provider gave no usable first or last name, the page also asks for `first_name` and `last_name`, whether or not consent is required. The response is the usual one, with the session token and the cookie.
+
+| Status | Meaning |
+| --- | --- |
+| `400` | A required field is missing or not accepted. `param` names it |
+| `409` | The email is taken or not allowed |
+| `422` | The token has expired. Start again with the provider |
+
+<Note>
+  Identity providers have to create users with `IdentityProviderHelper::findOrCreateUser()`. A provider that creates them in another way skips this page.
+</Note>
 
 ### Two-factor authentication
 
