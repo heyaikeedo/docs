@@ -64,6 +64,7 @@ $workspace = $request->getAttribute(WorkspaceEntity::class);
 | Layer | Enforces |
 | --- | --- |
 | `AuthorizationMiddleware` | An active user must exist; under `/admin`, the user must have the admin role |
+| `TwoFactorMiddleware` | Two-factor authentication, for users the admin requires it for |
 | `EmailVerificationMiddleware` | A verified email, when the policy is strict |
 | Access control classes | Per-resource rules |
 
@@ -93,9 +94,32 @@ if (!self::grants($preset, $workspace)) {
 | Endpoint | Purpose |
 | --- | --- |
 | `POST /api/auth/basic` | Email and password sign-in |
+| `POST /api/auth/two-factor` | Second step, for accounts with two-factor authentication |
 | `POST /api/auth/signup` | Registration |
 | `POST /api/auth/recovery/...` | Password recovery |
 | `GET /auth/{provider}` | Single sign-on callback |
+
+### Two-factor authentication
+
+For an account with [two-factor authentication](/authentication/two-factor) on, `POST /api/auth/basic` doesn't return a session. It returns a token for the second step, valid for 10 minutes:
+
+```json
+{ "two_factor_token": "eyJ0eXAi..." }
+```
+
+Send it to `POST /api/auth/two-factor` with a code from the authenticator app or a recovery code. The response is the usual one, with the session token and the cookie:
+
+```json
+{ "token": "eyJ0eXAi...", "code": "123456" }
+```
+
+| Status | Meaning |
+| --- | --- |
+| `401` | The code is wrong or was already used |
+| `422` | The token has expired. Start again with the password |
+| `429` | Too many wrong codes |
+
+The token can't be used as a session token. When the admin requires two-factor authentication and the user hasn't set it up, other endpoints answer `403` with the code `two_factor_required`.
 
 Single sign-on ships with Google, GitHub, Facebook and LinkedIn providers, each configured in the admin panel. Captcha validation can be required on the public forms.
 

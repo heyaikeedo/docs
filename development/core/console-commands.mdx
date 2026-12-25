@@ -84,6 +84,16 @@ New installations get a key from the installer, so this is for installations tha
   Replacing a key that is in use makes every value encrypted with it permanently unreadable, and every connected service has to be set up again. Back the key up together with the database.
 </Warning>
 
+### `app:user:reset-two-factor`
+
+Turns two-factor authentication off for the user with the given email address, so they can sign in with their password alone. It's for an admin who is locked out and has nobody else to reset it.
+
+```bash
+php bin/console app:user:reset-two-factor admin@example.com
+```
+
+It exits with a non-zero status when no user has that address. See [Two-factor authentication](/authentication/two-factor#help-a-user-who-is-locked-out).
+
 ### `app:queue:work`
 
 Runs queued background jobs until it is stopped or reaches a limit.

@@ -100,6 +100,16 @@ When a user deletes their account:
   Account deletion cannot be undone. Admin accounts cannot delete themselves through self-service.
 </Warning>
 
+## Two-Factor Authentication
+
+Let users add a code from an authenticator app to their sign-in.
+
+- **Enable two-factor authentication**: Off by default. The options below appear once it's on. While it's off, nobody is asked for a code, including users who have already set it up.
+- **Require two-factor authentication**: **Nobody** (default), **Admins** or **Everyone**. Users who are covered have to set it up before they can continue, including you.
+- **Ask for the code after a social sign-in**: Off by default, so users who sign in with Google or another provider are not asked for a code.
+
+See [Two-factor authentication](/authentication/two-factor) for setup, recovery codes and what to do when someone is locked out.
+
 ## Email Verification Policy
 
 The email verification policy determines how strictly your platform enforces email verification for new and existing users. You can choose from three levels of verification:
@@ -149,6 +159,7 @@ Each option offers different balances between user convenience and security, all
 ## Related Guides
 
 - [Identity Providers](/authentication/identity-providers/google) - Set up third-party authentication options
+- [Two-Factor Authentication](/authentication/two-factor) - Ask for a code from an authenticator app at sign-in
 - [CAPTCHA](/authentication/captcha) - Add an extra layer of security to your forms
 - [Email Configuration](/email/mailer) - Set up your email system for notifications and verifications
 

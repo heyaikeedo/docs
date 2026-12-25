@@ -176,6 +176,7 @@
                   "authentication/identity-providers/github"
                 ]
               },
+              "authentication/two-factor",
               "authentication/captcha"
             ]
           },

@@ -83,6 +83,7 @@ Handlers that extend none of these get a root path and no middleware at all, whi
 | `UserMiddleware` | Resolves the user from a token, cookie or API key, and the workspace |
 | `LocaleMiddleware` | Resolves the language and loads translation catalogs |
 | `AuthorizationMiddleware` | Requires an active user, and the admin role under `/admin` |
+| `TwoFactorMiddleware` | Sends users who must set up two-factor authentication to do it; skipped for API keys |
 | `EmailVerificationMiddleware` | Enforces a strict verification policy |
 | `ByokMiddleware` | Applies workspace-provided provider keys |
 | `ViewMiddleware` | Renders a `ViewResponse` and injects template globals |
