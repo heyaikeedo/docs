@@ -1,0 +1,109 @@
+---
+title: "Two-Factor Authentication"
+sidebarTitle: "Two-factor"
+description: "Ask for a code from an authenticator app at sign-in, require it for admins or everyone, and help users who are locked out."
+---
+
+With two-factor authentication on, signing in takes a password and a 6-digit code from an authenticator app. A stolen password is then not enough to get into an account.
+
+Any authenticator app works, including Google Authenticator, Microsoft Authenticator, 1Password, Authy and Bitwarden. Aikeedo uses the open TOTP standard and sends nothing to these services.
+
+## Before you start
+
+- **Encryption key.** Aikeedo encrypts each user's setup key with the `APP_ENCRYPTION_KEY` in your `.env` file. Without it, nobody can turn two-factor authentication on. Most installations already have one. If the **Two-factor authentication** section under **Settings → Accounts** shows a warning, see [Encryption key](/advanced/connectors#encryption-key).
+- **Server clock.** Codes change every 30 seconds. If your server's clock is off by more than about half a minute, correct codes are refused. Keep it in sync with NTP, which most hosts do by default.
+
+## Enable it for your site
+
+Two-factor authentication is off until an admin enables it. In the admin panel, go to **Settings → Accounts**, turn on **Enable two-factor authentication** and save. Users can then set it up for their own accounts, and you can [require it](#require-it).
+
+If you disable it later, nobody is asked for a code any more, including users who have already set it up. Their setup is kept, so it works again as before when you re-enable it.
+
+## Turn it on for your account
+
+<Steps>
+  <Step title="Open the setup page">
+    In the app, go to **Settings → Security** and click **Set up** next to **Two-factor authentication**. Enter your current password. Accounts without a password skip this.
+  </Step>
+  <Step title="Scan the QR code">
+    Add an account in your authenticator app and scan the code. If you can't scan it, type the setup key into the app instead.
+  </Step>
+  <Step title="Confirm with a code">
+    Enter the 6-digit code from the app. It is checked as soon as you type the last digit. Nothing changes on your account until this step succeeds.
+  </Step>
+  <Step title="Save your recovery codes">
+    Copy or download the 10 recovery codes and keep them somewhere other than your phone. They are shown only once.
+  </Step>
+</Steps>
+
+From now on, Aikeedo asks for a code after your email and password. Devices that are already signed in stay signed in.
+
+## Recovery codes
+
+A recovery code replaces the code from the app when you don't have your device. Each one works once. At sign-in, click **Use a recovery code**.
+
+To replace them, open **Settings → Security → Two-factor authentication** and click **Get new codes**. The old ones stop working.
+
+## Move to a new device
+
+On the same page, click **Turn off** and enter a code from the app, or click **Use a recovery code**. Then set it up again on the new device.
+
+## Require it
+
+Once two-factor authentication is enabled, go to **Settings → Accounts** in the admin panel and choose who must use it under **Require two-factor authentication**:
+
+| Option | Who has to set it up |
+| --- | --- |
+| **Nobody** | No one. Users can still turn it on themselves. This is the default. |
+| **Admins** | Users with the admin role |
+| **Everyone** | All users |
+
+Anyone covered who hasn't set it up yet is sent to the setup page, and can't use the rest of the app or the admin panel until they finish.
+
+<Warning>
+  This includes you. Have your authenticator app ready before you save, and keep your recovery codes.
+</Warning>
+
+Requests made with an [API key](/development/api/overview) are never asked for a code, so integrations keep working.
+
+### Social sign-in
+
+By default, users who sign in with Google or another [identity provider](/authentication/identity-providers/google) are not asked for a code, because the provider has its own protection. Turn on **Ask for the code after a social sign-in** to ask them too.
+
+This also decides whether the requirement covers accounts that have no password:
+
+- **Off:** they don't have to set up two-factor authentication.
+- **On:** they do, like everyone else the requirement covers.
+
+## Help a user who is locked out
+
+If a user has lost both their device and their recovery codes, an admin can reset it. Resetting turns two-factor authentication off, so the user can sign in with their password and set it up again.
+
+<Warning>
+  Make sure the request really comes from the account's owner. Asking support for a reset is a common way to break into accounts.
+</Warning>
+
+1. In the admin panel, go to **Users** and open the user.
+2. Open the three-dot menu at the top of the page, click **Reset 2FA** and confirm.
+
+You can't reset your own account this way. If you are the only admin and you are locked out, run this in your application folder on the server:
+
+```bash
+php bin/console app:user:reset-two-factor admin@example.com
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Correct codes are refused">
+    Check that the clocks on the server and on the phone are right. A code also works only once, so wait for the next one if you have just used it.
+  </Accordion>
+
+  <Accordion title="Too many attempts">
+    After 5 wrong codes, an account has to wait up to 15 minutes. Signing in with the password again doesn't shorten the wait.
+  </Accordion>
+
+  <Accordion title="No app codes work after moving or restoring the site">
+    The `APP_ENCRYPTION_KEY` was probably lost or replaced, so the stored setup keys can't be read. Put the old key back. If you no longer have it, recovery codes still work, and admins can reset the other users.
+  </Accordion>
+</AccordionGroup>
