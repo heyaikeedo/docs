@@ -74,6 +74,21 @@ These domains will be added to the default block list.
   This setting applies to new registrations only and does not affect existing user accounts.
 </Note>
 
+### Consent at Sign-Up
+
+By default, the signup page tells users that they agree to your policies by signing up. Two settings, both off by default, ask new users to tick a checkbox instead:
+
+- **Require accepting the policies**: "I agree to our Terms, Privacy Policy and Refund Policy". Only the policies that have content under **Settings → Policies** are listed. If all of them are empty, users are not asked.
+- **Require data processing consent**: "I consent to the processing of my personal data". Turn it on if the law in your country requires this consent to be given separately.
+
+The checkboxes start unticked, and no account is created until they are ticked. Users who sign up with Google or another [identity provider](/authentication/identity-providers/google) tick them on a separate page when they come back from the provider. Existing users are not asked.
+
+The date of each consent is shown on the user's page in the admin panel. It reads **Not recorded** for users who signed up while the setting was off, or whose account was created by an admin.
+
+<Warning>
+  The signup API requires the consent too. If you override the signup page template or sign users up from your own app, [send the new fields](/development/core/authentication-and-authorization#consent-at-sign-up) before you turn a setting on.
+</Warning>
+
 ### Owned Workspace Cap
 
 Limit the number of workspaces a user can own.
