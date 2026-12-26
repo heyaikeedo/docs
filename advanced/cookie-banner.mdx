@@ -1,0 +1,108 @@
+---
+title: Cookie Banner
+description: 'Ask visitors for consent before Google Analytics, Google Tag Manager, Intercom, OneSignal and your custom tags load.'
+---
+
+The cookie banner asks visitors to accept or decline the cookies your site can work without. Until they accept, analytics and other third-party tags are left out of the page.
+
+The banner is off by default. It works with every theme, and shows on the landing page, the sign-in pages and in the app. It never shows in the admin area, where these tags don't load.
+
+## Turn the banner on
+
+<Steps>
+  <Step title="Open the settings">
+    In the admin panel, go to **Settings** > **Cookie banner**.
+  </Step>
+  <Step title="Enable it">
+    Turn on **Show the cookie banner**.
+  </Step>
+  <Step title="Check your custom tags">
+    Decide whether **Hold back custom tags** should stay on. See [Custom tags](#custom-tags).
+  </Step>
+  <Step title="Save and check">
+    Click **Save changes**, then open your site in a private window. The banner shows, with a link to your privacy policy if it has content.
+  </Step>
+</Steps>
+
+The banner's text follows the visitor's language. To reword it, change its [translation](/advanced/localization).
+
+## What waits for consent
+
+| Tag | Before the visitor accepts |
+| --- | --- |
+| [Google Analytics](/integrations/google-analytics) | Not loaded |
+| [Google Tag Manager](/integrations/google-tag-manager) | Not loaded, nor anything inside the container |
+| [Intercom](/integrations/intercom) | Not loaded, so there is no chat button |
+| [OneSignal](/integrations/onesignal) | Not loaded, so there are no OneSignal push notifications |
+| [Custom tags](/integrations/custom-scripts) | Not loaded, unless you turn off **Hold back custom tags** |
+
+Google's tags also receive the visitor's choice as a consent signal, for `analytics_storage`, `ad_storage`, `ad_user_data` and `ad_personalization`.
+
+<Warning>
+  Scripts added by plugins or written directly into a theme are not held back. Check them yourself if you rely on the banner for compliance.
+</Warning>
+
+## Custom tags
+
+Custom tags can hold anything, so all of them wait for consent by default. If yours include something the site always needs, such as styles or a site verification tag, turn off **Hold back custom tags**, and wrap only the code that needs consent:
+
+```twig
+<meta name="google-site-verification" content="your-code">
+
+{% if cookie_consent.granted %}
+  <script src="https://example.com/tracker.js"></script>
+{% endif %}
+```
+
+`cookie_consent.granted` is also true while the banner is off, so the code keeps working if you turn the banner off later.
+
+## How the choice is kept
+
+The choice is stored in the visitor's browser, in a cookie named `cookie_consent`, for 180 days. It applies to that browser, not to the user's account, and no record is kept on the server.
+
+- **Accept**: on the landing page, the tags load right away. On the other pages they load with the next page, so nothing the visitor has typed is lost.
+- **Decline**: the tags stay out, and the banner doesn't come back until the cookie expires.
+
+### Changing it later
+
+Visitors reopen the banner with the **Cookie settings** link, which is in the account menu of the app, in the footer of the sign-in pages, and in the footer of the official themes. When someone who had accepted declines, the page reloads without the tags, and the cookies of Google Analytics, Google Ads and Intercom are removed.
+
+You can link to the banner from anywhere on your site, such as your privacy policy:
+
+```markdown
+[Cookie settings](/#cookie-settings)
+```
+
+<Note>
+  If your theme doesn't have the link, add one to its footer. See [Script tags and analytics](/development/themes/script-tags-and-analytics#cookie-consent).
+</Note>
+
+## Cookies that don't wait
+
+Aikeedo sets a few cookies whatever the visitor chooses. List them in your privacy policy:
+
+| Cookie | Purpose |
+| --- | --- |
+| `user` | Keeps the user signed in |
+| `locale` | Remembers the language |
+| `private_mode` | Keeps [private mode](/advanced/private-mode) on |
+| `cookie_consent` | Remembers the choice made in the banner |
+| `ref` | Credits an affiliate when a visitor arrives through a referral link |
+
+<Note>
+  The banner is a tool, not legal advice. Whether you need consent, and for what, depends on where your visitors are. Check the `ref` cookie in particular if you run an affiliate program.
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Analytics shows fewer visitors than before">
+    This is expected. Visitors who decline or ignore the banner are not counted.
+  </Accordion>
+  <Accordion title="Site verification stopped working">
+    The verification tag is probably in your custom tags, which now wait for consent. Turn off **Hold back custom tags** and wrap the rest as shown in [Custom tags](#custom-tags).
+  </Accordion>
+  <Accordion title="Tags load, or stay away, whatever the visitor chooses">
+    A cache or CDN in front of your site may be serving everyone the same HTML. Exclude pages from it, or make it vary on the `cookie_consent` cookie.
+  </Accordion>
+</AccordionGroup>
