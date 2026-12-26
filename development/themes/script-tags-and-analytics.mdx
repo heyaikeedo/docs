@@ -119,6 +119,51 @@ Intercom needs visitor details when someone is signed in, and a signed hash when
   Never print `option.script_tags.intercom.secret_key`, or any other secret, into the page. Only the computed hash belongs in the output.
 </Warning>
 
+## Cookie consent
+
+Administrators can turn on a [cookie banner](/advanced/cookie-banner). Your theme doesn't have to draw it: Aikeedo adds it to every page the theme renders. Until the visitor accepts, the options of the tags above are missing from the template data, so blocks with the usual checks print nothing.
+
+Two things are left to the theme:
+
+<Steps>
+  <Step title="Link to the cookie settings">
+    Visitors need a way to change their choice. Any link to `#cookie-settings` opens the banner again:
+
+    ```twig sections/footer.twig
+    {% if cookie_consent.enabled|default(false) %}
+    	<a href="#cookie-settings">{{ dp__('theme', 'button', 'Cookie settings') }}</a>
+    {% endif %}
+    ```
+  </Step>
+  <Step title="Hold back tags of your own">
+    A tracker written into the theme is not held back. Wrap it in a check:
+
+    ```twig
+    {% if cookie_consent.granted|default(true) %}
+    	<script src="https://example.com/tracker.js"></script>
+    {% endif %}
+    ```
+  </Step>
+</Steps>
+
+| Variable | Value |
+| --- | --- |
+| `cookie_consent.enabled` | Whether the banner is on for this page |
+| `cookie_consent.granted` | Whether optional cookies are allowed. Always true while the banner is off |
+| `cookie_consent.choice` | `granted`, `denied`, or null when the visitor hasn't chosen |
+
+The `|default` filters keep the theme working on Aikeedo versions without the banner.
+
+The banner keeps its own styles. To match your theme, set its colors on an element inside the page's root, such as `body`:
+
+```css
+body {
+	--cookie-banner-background: #fff;
+	--cookie-banner-text: #222;
+	--cookie-banner-line: #ddd;
+}
+```
+
 ## Guard everything
 
 Every block above is wrapped in a check, for two reasons: debug mode raises errors on undefined variables, and an enabled integration with a missing ID emits a broken tag. Check both the toggle and the identifier.

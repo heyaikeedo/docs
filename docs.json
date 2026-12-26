@@ -311,6 +311,7 @@
               "advanced/web-search-and-reading",
               "advanced/file-reading",
               "advanced/queue",
+              "advanced/cookie-banner",
               "advanced/private-mode",
               "advanced/keyboard-shortcuts"
             ]
