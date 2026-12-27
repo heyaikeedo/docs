@@ -139,16 +139,18 @@ Tabs show only the label. On your page, include the library's title line and fil
 {% set active_menu = '/app/library' %}
 
 {% set xdata %}
-list("/notes", {}, 25, false)
+list("/notes", {}, 25, "filtered")
 {% endset %}
 
 {% block template %}
   {% include "/snippets/library/header.twig" %}
-  {% include "/snippets/library/filters.twig" with {page: '/app/library/notes'} %}
+  {% include "/snippets/library/filters.twig" with {page: '/app/library/notes', total: __('Total :count notes')} %}
 {% endblock %}
 ```
 
 The filter bar adds search and, in workspaces with more than one member, the **Owner** filter. Your list endpoint receives them as `query` and `owner`.
+
+`total` shows the number of items under the bar. With `"filtered"`, it follows the filters: the page requests `/api/notes/count` with the same parameters and expects `{"count": 12}`.
 
 ## Show items conditionally
 
