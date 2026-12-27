@@ -40,10 +40,10 @@ The library is now a single page. Tabs in the filter bar switch between what it 
 | --- | --- | --- |
 | **Created** | Everything made with the AI tools, newest first | `/app/library` |
 | **Sources** | Files and links for assistants. This was its own page in the sidebar | `/app/library/sources` |
-| **Uploads** | Files and images attached in chats | `/app/library/uploads` |
+| **Uploads** | Files and images added in chats, Imagine, Video, Transcriber and Voice Isolator, each with a link to what it was used for | `/app/library/uploads` |
 | **Voices** | Cloned voices of the workspace | `/app/library/voices` |
 
-A tab appears only when its feature is turned on. In workspaces with more than one member, every tab can be filtered to your own items or to what teammates shared with you.
+A tab appears only when its feature is turned on. **Uploads** lists the files of the tools that are turned on. Audio added in Transcriber and Voice Isolator before v6.0 has no file name and shows as **File**. In workspaces with more than one member, every tab can be filtered to your own items or to what teammates shared with you.
 
 The old addresses redirect: `/app/library/images` opens `/app/library?type=image`, the other tools work the same way, and `/app/sources` opens `/app/library/sources`. Update any links to these pages in your own menus or templates.
 
@@ -58,7 +58,7 @@ Existing requests and responses stay the same. New options:
 - `GET /api/library` and `GET /api/library/count` accept `type` with one or more types separated by commas (`type=image,video`), `owner=me` or `owner=shared`, and `view=summary`, which returns a lighter list without messages, transcripts or document content.
 - `GET /api/sources` and `GET /api/sources/count` accept `owner=me` or `owner=shared`.
 - `GET /api/voices` and `GET /api/voices/count` accept `owner=shared`, and `workspace=current` to leave out voices from your other workspaces.
-- `GET /api/uploads` and `GET /api/uploads/count` list files attached in chats, and `POST /api/uploads/{id}/source` copies one to the workspace's sources. The copy costs credits like any other source.
+- `GET /api/uploads` and `GET /api/uploads/count` list files added in chats and other tools, and `POST /api/uploads/{id}/source` copies a document to the workspace's sources. The copy costs credits like any other source.
 
 #### Plugins that use shared libraries
 
