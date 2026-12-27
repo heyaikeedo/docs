@@ -121,6 +121,8 @@ When the AI wants to use a tool that needs approval, the chat pauses and shows a
 
 Closing the card, or pressing Escape, declines the request and lets the user reply in their own words.
 
+[Scheduled tasks](/advanced/scheduled-tasks) set to **Auto** run without the user, so tools that need approval are skipped. To use one in such a task, set the tool to **Always allow**, or the task's permission to **Ask**.
+
 ## Credits
 
 Tool calls are not charged. They run against the user's own account with the service. The model's tokens are charged as usual. Every tool offered to the model adds its description to the request, so connecting servers with many tools makes each message larger.
