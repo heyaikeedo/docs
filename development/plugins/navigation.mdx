@@ -82,6 +82,7 @@ new Item(string $url, string $label, ?string $icon = null)
 | `app.build` | App sidebar, "Build" group |
 | `app.engagement` | App sidebar, "Engagement" group |
 | `app.apps` | App sidebar, "Apps" group |
+| `app.library_nav.tabs` | Tabs in the filter bar of the **Library** pages |
 | `app.settings_nav.account` | User settings sidebar, "Account" group |
 | `app.settings_nav.workspace` | User settings sidebar, "Workspace" group |
 | `app.settings_nav.affiliate` | User settings sidebar, "Affiliate" group, when affiliates are enabled |
@@ -120,6 +121,36 @@ $this->nav->item('admin.dashboard.sections', $card);
 ```
 
 The section is created by the first `item()` call. In the template, keep to the dashboard's card markup, and don't call remote services while the page renders.
+
+## Add a library tab
+
+The filter bar of the **Library** has a tab for each list it holds: **Created**, **Sources**, **Uploads** and **Voices**. Add an item to `app.library_nav.tabs` to put your plugin's list next to them:
+
+```php src/Plugin.php
+$item = new Item('/app/library/notes', p__('nav', 'Notes'));
+$item->isBuiltIn = false;
+
+$this->nav->item('app.library_nav.tabs', $item);
+```
+
+Tabs show only the label. On your page, include the library's title line and filter bar. Pass your item's URL as `page` so your tab shows as the open one, and highlight **Library** in the sidebar:
+
+```twig
+{% set active_menu = '/app/library' %}
+
+{% set xdata %}
+list("/notes", {}, 25, "filtered")
+{% endset %}
+
+{% block template %}
+  {% include "/snippets/library/header.twig" %}
+  {% include "/snippets/library/filters.twig" with {page: '/app/library/notes', total: __('Total :count notes')} %}
+{% endblock %}
+```
+
+The filter bar adds search and, in workspaces with more than one member, the **Owner** filter. Your list endpoint receives them as `query` and `owner`.
+
+`total` shows the number of items under the bar. With `"filtered"`, it follows the filters: the page requests `/api/notes/count` with the same parameters and expects `{"count": 12}`.
 
 ## Show items conditionally
 

@@ -32,6 +32,34 @@ Aikeedo 6 doesn't run on PHP 8.2, 8.3 or 8.4.0. See [PHP version policy](/overvi
 
 With a shorter one, everyone has to sign in again once after the update, including you. If that happens before the update has finished, sign in and open the **Update** page to finish it. The **Status** page then shows **Weak sign-in secret** until you set a longer value. See [Weak sign-in secret](/setup/system-health#common-fixes).
 
+#### One library
+
+The library is now a single page. Tabs in the filter bar switch between what it holds:
+
+| Tab | Shows | Address |
+| --- | --- | --- |
+| **Created** | Everything made with the AI tools, newest first | `/app/library` |
+| **Sources** | Files and links for assistants. This was its own page in the sidebar | `/app/library/sources` |
+| **Uploads** | Files and images added in chats, Imagine, Video, Transcriber and Voice Isolator, each with a link to what it was used for | `/app/library/uploads` |
+| **Voices** | Cloned voices of the workspace | `/app/library/voices` |
+
+A tab appears only when its feature is turned on. **Uploads** lists the files of the tools that are turned on. Audio added in Transcriber and Voice Isolator before v6.0 has no file name and shows as **File**. In workspaces with more than one member, every tab can be filtered to your own items or to what teammates shared with you.
+
+The old addresses redirect: `/app/library/images` opens `/app/library?type=image`, the other tools work the same way, and `/app/sources` opens `/app/library/sources`. Update any links to these pages in your own menus or templates.
+
+If you override app templates, `templates/app/sources.twig` and the per-tool templates in `templates/app/library/` (such as `images.twig`) are no longer used. Move your changes to the templates that replace them: `index.twig`, `sources.twig`, `uploads.twig` and `voices.twig` in `templates/app/library/`.
+
+Plugins can add their own tab. See [Add a library tab](/development/plugins/navigation#add-a-library-tab). A plugin that adds `/app/sources` to the sidebar needs no change: Aikeedo shows the **Sources** tab instead.
+
+#### New library options in the User API
+
+Existing requests and responses stay the same. New options:
+
+- `GET /api/library` and `GET /api/library/count` accept `type` with one or more types separated by commas (`type=image,video`), `owner=me` or `owner=shared`, and `view=summary`, which returns a lighter list without messages, transcripts or document content.
+- `GET /api/sources` and `GET /api/sources/count` accept `owner=me` or `owner=shared`.
+- `GET /api/voices` and `GET /api/voices/count` accept `owner=shared`, and `workspace=current` to leave out voices from your other workspaces.
+- `GET /api/uploads` and `GET /api/uploads/count` list files added in chats and other tools, and `POST /api/uploads/{id}/source` copies a document to the workspace's sources. The copy costs credits like any other source.
+
 #### Plugins that use shared libraries
 
 Aikeedo 6 ships new major versions of some libraries that plugins can use, including Symfony 8 and `firebase/php-jwt` 7. A plugin whose Composer constraints allow only the older versions can't be installed. `firebase/php-jwt` 7 also refuses HS256 secrets shorter than 32 bytes.
