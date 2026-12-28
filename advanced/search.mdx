@@ -1,0 +1,68 @@
+---
+title: Search
+sidebarTitle: Search
+description: 'Users can find pages, their own items and what was said in chats from anywhere in the app. What search covers, and how older messages become searchable after an update.'
+---
+
+import Support from '/snippets/support.mdx';
+
+## Introduction
+
+Search finds pages, the user's own work and what was said in their chats, from any page of the app. Users open it with `Ctrl + K` (`⌘ + K` on Mac), the **Search** button in the sidebar, or the search icon in the header on mobile.
+
+There is nothing for you to turn on. After updating to v6.0, [older messages](#older-messages) take a while to become searchable.
+
+{/* SCREENSHOT: The search window with results from Pages, Chats and In chats
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/search.png" alt="Search window with pages, chats and messages that match" /></Frame> */}
+
+## What users can find
+
+Before the user types, the window offers actions such as **New chat** and **New image**, and the five library items they worked on last. As they type, it shows:
+
+| Group | What it finds |
+| --- | --- |
+| **Create** | Actions that start something new in one of the tools |
+| **Pages** | Pages linked in the app's sidebars and the Library tabs, including settings and pages added by plugins |
+| **Chats**, **Artifacts**, **Images** and the other library types | Library items, by title |
+| **Assistants**, **Templates** | By name or description |
+| **Sources**, **Uploads** | Files and links, by name |
+| **Voices** | The user's own cloned voices, by name or accent |
+| **Scheduled** | [Scheduled tasks](/advanced/scheduled-tasks), by name or instructions |
+| **In chats** | Chats, by the text of their messages |
+
+Users see only what they can already open: their own items and those shared with their workspace, and the assistants and templates their plan includes. Tools you have turned off are left out.
+
+Pages and actions match from the first letter, and items from two characters. Each group shows up to five results. **See all in Library** opens the library filtered by the same words, and **Ask in a new chat** puts them in the message field of a new chat.
+
+### What was said in chats
+
+**In chats** needs at least three characters, or two in Chinese, Japanese and Korean. It searches what users wrote and what the AI answered, and shows the newest matching message of each chat. Opening a result goes to that message and marks the words for a moment.
+
+### What search doesn't cover
+
+- The text inside files, artifacts and transcriptions. These are found by title or file name only.
+- The admin area. `Ctrl + K` there moves to the search field of the list on the page.
+- Meaning. Search looks for the words as they are typed, not for related ones, and doesn't use AI or credits.
+
+## Private mode
+
+In [private mode](/advanced/private-mode), search finds only the chats, library items and uploads of the current private session. Pages, assistants, templates, sources, voices and scheduled tasks are found as usual. Outside private mode, private items never appear.
+
+## Older messages
+
+Messages written after the update to v6.0 are searchable at once. Earlier ones are prepared in the background by the **Make older messages searchable** task, which runs from the [cron job](/setup/initial-setup#setting-up-the-cron-job) every minute and handles up to 2,000 messages each time, newest first. At that pace, 100,000 messages take about an hour.
+
+Until a message is prepared, search doesn't find it. Finding chats by title works right away.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Search doesn't find older messages">
+    Check that cron is running every minute, and that **Make older messages searchable** shows **Succeeded** under **Settings → System → Queue**. If it runs without errors, the remaining messages follow. See [Background Jobs & Queue](/advanced/queue#scheduled-tasks).
+  </Accordion>
+  <Accordion title="Ctrl + K doesn't open search">
+    The user may have switched the shortcut off under **Settings → Shortcuts**. The **Search** button keeps working. See [Keyboard Shortcuts](/advanced/keyboard-shortcuts#switching-shortcuts-off).
+  </Accordion>
+</AccordionGroup>
+
+<Support />

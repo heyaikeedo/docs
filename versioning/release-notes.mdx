@@ -51,7 +51,14 @@ If you override app templates, `templates/app/sources.twig` and the per-tool tem
 
 Plugins can add their own tab. See [Add a library tab](/development/plugins/navigation#add-a-library-tab). A plugin that adds `/app/sources` to the sidebar needs no change: Aikeedo shows the **Sources** tab instead.
 
-#### New library options in the User API
+#### One search for the whole app
+
+`Ctrl + K` (`⌘ + K` on Mac) now opens a search window on every page of the app. It finds pages, the user's items by name, and what was said in chats. There is also a **Search** button in the sidebar and an icon in the header on mobile. See [Search](/advanced/search).
+
+- **The shortcut changed.** `Ctrl + K` used to go to the prompt on the dashboard, or to the search field of the list on the page. `/` does that now. The admin area keeps `Ctrl + K` as it was, and `/` works there too.
+- **Older messages take time.** Messages from before the update become searchable in the background, up to 2,000 a minute, newest first. This needs the [cron job](/setup/initial-setup#setting-up-the-cron-job). See [Older messages](/advanced/search#older-messages).
+
+#### New library and search options in the User API
 
 Existing requests and responses stay the same. New options:
 
@@ -59,6 +66,8 @@ Existing requests and responses stay the same. New options:
 - `GET /api/sources` and `GET /api/sources/count` accept `owner=me` or `owner=shared`.
 - `GET /api/voices` and `GET /api/voices/count` accept `owner=shared`, and `workspace=current` to leave out voices from your other workspaces.
 - `GET /api/uploads` and `GET /api/uploads/count` list files added in chats and other tools, and `POST /api/uploads/{id}/source` copies a document to the workspace's sources. The copy costs credits like any other source.
+- `GET /api/search` accepts `view=summary`, which finds items of every type by name and returns them in one short format. `query` needs at least two characters, and `limit` is the number of results per type, from 1 to 25 (default 5). Without a `query`, it returns the latest library items.
+- `GET /api/search/messages` finds chats by the text of their messages. It takes `query`, `limit` from 1 to 25 (default 5) and `starting_after`, and returns the newest matching message of each chat, with an excerpt and a link to it. `query` needs at least three characters, or two in Chinese, Japanese and Korean.
 
 #### Plugins that use shared libraries
 

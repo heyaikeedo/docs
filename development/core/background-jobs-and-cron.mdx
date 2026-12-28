@@ -135,6 +135,7 @@ Schedules are cron expressions in UTC.
 | `ai.end_failed_generations` | End stuck generations | `*/5 * * * *` |
 | `ai.purge_expired_library_items` | Delete expired private items | Every minute |
 | `ai.backfill_message_parts` | Convert legacy messages | Every minute |
+| `ai.backfill_message_search_text` | Make older messages searchable | Every minute; does nothing once all messages are done |
 | `mcp.refresh_connector_tools` | Refresh connector tools | Every minute |
 | `mcp.prune_oauth_states` | Delete expired connector sign-ins | `0 * * * *` |
 | `import.queue_stalled` | Resume stalled imports | `*/5 * * * *` |
