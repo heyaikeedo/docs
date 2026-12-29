@@ -58,7 +58,18 @@ Plugins can add their own tab. See [Add a library tab](/development/plugins/navi
 - **The shortcut changed.** `Ctrl + K` used to go to the prompt on the dashboard, or to the search field of the list on the page. `/` does that now. The admin area keeps `Ctrl + K` as it was, and `/` works there too.
 - **Older messages take time.** Messages from before the update become searchable in the background, up to 2,000 a minute, newest first. This needs the [cron job](/setup/initial-setup#setting-up-the-cron-job). See [Older messages](/advanced/search#older-messages).
 
-#### New library and search options in the User API
+#### References and a new message box in chat
+
+A chat message can now refer to other chats, messages, sources, Canvas documents, transcripts and images. Users type `@`, choose **From library** in the message box, or paste a link. There is nothing to turn on. See [References in Chat](/advanced/chat-references).
+
+Some buttons moved:
+
+- **Uploading files** is now **Upload** in the **+** menu of the message box. `Ctrl + U` (`⌘ + U` on Mac) opens the file chooser on the chat page, instead of the browser's page source. Users can switch the shortcut off.
+- **Change model** under an answer is now in the **…** menu, together with **Reference** and **Copy link**. The buttons show when the user points at a message, and always on the latest message and on touch screens.
+
+If you override `templates/app/chat.twig` or `snippets/cards/message.twig`, update both copies from the new originals. The menu under a message needs the new version of both.
+
+#### New options in the User API
 
 Existing requests and responses stay the same. New options:
 
@@ -66,8 +77,10 @@ Existing requests and responses stay the same. New options:
 - `GET /api/sources` and `GET /api/sources/count` accept `owner=me` or `owner=shared`.
 - `GET /api/voices` and `GET /api/voices/count` accept `owner=shared`, and `workspace=current` to leave out voices from your other workspaces.
 - `GET /api/uploads` and `GET /api/uploads/count` list files added in chats and other tools, and `POST /api/uploads/{id}/source` copies a document to the workspace's sources. The copy costs credits like any other source.
-- `GET /api/search` accepts `view=summary`, which finds items of every type by name and returns them in one short format. `query` needs at least two characters, and `limit` is the number of results per type, from 1 to 25 (default 5). Without a `query`, it returns the latest library items.
+- `GET /api/search` accepts `view=summary`, which finds items of every type by name and returns them in one short format. `query` needs at least two characters, and `limit` is the number of results per type, from 1 to 25 (default 5). `types` narrows it to one or more result types separated by commas (`types=conversation,source`). Without a `query`, it returns the latest library items.
 - `GET /api/search/messages` finds chats by the text of their messages. It takes `query`, `limit` from 1 to 25 (default 5) and `starting_after`, and returns the newest matching message of each chat, with an excerpt and a link to it. `query` needs at least three characters, or two in Chinese, Japanese and Korean.
+- `POST /api/ai/conversations/{id}/messages` accepts `references`, up to 10 items to [reference](/advanced/chat-references), as a string of JSON: `"references": "[{\"type\":\"source\",\"id\":\"SOURCE_ID\"}]"`. Each item has a `type` (`conversation`, `message`, `artifact`, `transcription`, `image` or `source`) and an `id`. A `message` also needs its `conversation_id`. The message returns them in `parts`, with the type `reference`.
+- `GET /api/references/{type}/{id}` tells whether the user can reference an item, and returns its title. For a `message`, add `conversation_id` to the query.
 
 #### Plugins that use shared libraries
 

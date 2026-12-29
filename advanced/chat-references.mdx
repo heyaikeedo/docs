@@ -1,0 +1,131 @@
+---
+title: References in Chat
+sidebarTitle: References in Chat
+description: 'Users can point a chat message at other chats, messages, sources, Canvas documents, transcripts and images. How to add a reference, what the model gets, and who can reference what.'
+---
+
+import Support from '/snippets/support.mdx';
+
+## Introduction
+
+A chat message can refer to something made elsewhere in the app: an earlier chat, one answer from it, a source, a Canvas document, a transcript or an image. The model gets a copy of it with the message, so the user doesn't have to paste the text or upload the file again.
+
+There is nothing for you to turn on. What users can reference depends on the features you offer.
+
+{/* SCREENSHOT: Message box with three reference chips (a chat, a source and an image) above a typed question
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/chat-references.png" alt="Message box with a chat, a source and an image added as references" /></Frame> */}
+
+## What users can reference
+
+| Item | What the model gets | Available when |
+| --- | --- | --- |
+| **Chat** | What the user wrote and the AI answered, without tool activity | Chat is on |
+| **Message** | The text of that message | Chat is on |
+| **Canvas document** | The text of the document | **Canvas** is on |
+| **Transcript** | The text of the transcript | Transcriber is on |
+| **Image** | The image, and the prompt it was made from | Imagine is on, and the model can see images |
+| **Source** | The text of the file or web page | The library has a **Sources** tab |
+
+Videos, voice-overs and files under **Uploads** can't be referenced. To reference an uploaded document, the user can first choose **Add to sources** on it in the library.
+
+## Adding a reference
+
+A message can have up to 10 references. They appear as chips above the text, and the **×** on a chip removes it. There are four ways to add one:
+
+- **Type `@`** at the start of a word in the message box. A window opens to find the item.
+- **Choose From library** in the **+** menu of the message box. It opens the same window.
+- **Choose Reference** in the **…** menu under a message. This adds that message to the next one in the same chat.
+- **Paste a link** to a chat, a message, a Canvas document, a transcript or an image in your app. The link turns into a chip. Undo brings the link back.
+
+A reference is enough to send a message. No text is needed.
+
+{/* SCREENSHOT: The window that opens with @, with results from Chats, Sources and In chats
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/chat-references-picker.png" alt="Window for finding an item to reference, with matching chats, sources and messages" /></Frame> */}
+
+### Finding an item
+
+Before the user types, the window lists the library items they worked on last. From two characters, it finds chats, Canvas documents (**Artifacts**), images, transcripts and sources by name. From three, it also finds messages by their text, under **In chats**. It uses the same search as the rest of the app. See [Search](/advanced/search).
+
+### Pasting a link
+
+The pasted text must be nothing but the link. It stays a link if the user can't reference the item, if the model can't see images and the link is to one, or if the message already has 10 references.
+
+To reference a message from another chat, choose **Copy link** in its **…** menu and paste the link into the new message.
+
+## What the model gets
+
+### A copy, made when the message is sent
+
+The content is copied into the message at the moment it is sent. If the original is changed or deleted later, the message and its answer stay as they were, and regenerating the answer uses the same copy. To use the newer version, reference the item again in a new message.
+
+Editing a sent message keeps its references. They can't be added or removed while editing.
+
+### Long texts
+
+Short texts are copied whole. The limit is the **Read in full up to (tokens)** setting under **Settings → Features → Chat**, 8,000 tokens by default. It is the same setting that applies to [attached files](/advanced/file-reading#read-in-full-up-to).
+
+Of a longer text, the message gets an excerpt of up to about 2,000 tokens: the end of a chat, or the beginning of anything else. The whole text is kept with the message, and the model can read the rest when it needs it. This takes **File analysis** in the user's plan and a model that can use tools. Without them, the model has only the excerpt and is told so.
+
+Several references in one message share the space, so a text below the limit can be shortened too.
+
+### Images
+
+The image itself goes to the model, scaled down if it is very large. This works only with a model that can see images. With any other model selected, images are left out of the window and links to them stay links.
+
+### Credits
+
+There is no separate charge for a reference. The copied content counts as input, like text the user types, and stays in the conversation for the messages that follow. Long references make each of those messages cost more.
+
+## Who can reference what
+
+Users can reference only what they can already open in the current workspace:
+
+- Their own items.
+- Items and sources that teammates shared with the workspace.
+
+Items in another workspace can't be referenced, not even the user's own or public ones.
+
+**Private mode.** Items made in [private mode](/advanced/private-mode) can be referenced only from a private chat in the same private session. A regular chat can't reference them.
+
+**Shared chats.** Everyone who can open a chat sees the name of each reference in it, and the picture if it is an image. They don't see the copied text. The chip links to the original, which opens only for people who have access to it.
+
+<Warning>
+  An answer can repeat what is in a reference. Before sharing a chat, users should check its answers for anything that others shouldn't read.
+</Warning>
+
+## Message actions
+
+The buttons under a message show when the user points at it. On the latest message and on touch screens they are always there.
+
+| Action | Where | What it does |
+| --- | --- | --- |
+| **Copy** | Every message | Copies the text |
+| **Regenerate** | Answers | Writes the answer again |
+| **Edit** | The user's messages without attached files | Sends a changed version as a new branch of the chat |
+| **…** → **Reference** | Messages with text | Adds the message to the next one as a reference |
+| **…** → **Change model** | Answers | Writes the answer again with another model |
+| **…** → **Copy link** | Every message | Copies a link that opens the chat at this message, for anyone who can open the chat |
+
+The time or date, the model of an answer and the number of characters follow the buttons.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="An image can't be found or its link stays a link">
+    The selected model can't see images. Switch to one that can, then add the image again.
+  </Accordion>
+  <Accordion title="Sources don't appear">
+    Sources are found by name once the user types two characters. They are not in the list shown before that. If the library has no **Sources** tab, sources can't be referenced.
+  </Accordion>
+  <Accordion title="“One of the references is no longer available”">
+    The item was deleted, or the user no longer has access to it. Remove its chip and send the message again.
+  </Accordion>
+  <Accordion title="“One of the references has nothing in it to use”">
+    The item has no text, such as an empty chat or a source whose text could not be read, or the image is not finished. Remove its chip and send the message again.
+  </Accordion>
+  <Accordion title="The model says it was given only a part of a text">
+    The text is longer than **Read in full up to (tokens)**. Turn on **File analysis** for the user's plan so the model can read the rest, use a model that supports tools, or raise the limit. See [File Reading](/advanced/file-reading).
+  </Accordion>
+</AccordionGroup>
+
+<Support />

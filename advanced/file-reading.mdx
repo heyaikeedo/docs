@@ -12,6 +12,10 @@ Users can attach documents in chat and ask about them: summarise a report, compa
 
 Small files go to the model whole, so it can read, summarise and compare them in full. Larger files are searched in pieces, and the model reads the parts it needs page by page.
 
+To attach files, users choose **Upload** in the **+** menu of the message box, press `Ctrl + U` (`⌘ + U` on Mac), or drop or paste the files into the chat. A message can have up to 10 files.
+
+To use a chat, a source or another item from the library instead of a file, see [References in Chat](/advanced/chat-references).
+
 ## Turning it on
 
 1. Go to **Settings → Features → Chat** and turn on **File analysis** in the **Capabilities** section.
@@ -44,6 +48,8 @@ All file settings are in the **File reading** section of **Settings → Features
 - **Larger files** are searched for the passages that match the question. When the model needs more, it reads the file page by page, which users see as a **Read uploaded file** step in the conversation.
 
 Set it to `0` to always search files in pieces. A higher limit gives better answers about long files, but every message in the conversation then carries more input.
+
+The limit also decides when a [reference](/advanced/chat-references#long-texts) to a chat, source or other item is copied whole.
 
 ### File reader
 
@@ -82,6 +88,8 @@ Files read on your server are not charged. With **Use only as fallback** on, use
 <AccordionGroup>
   <Accordion title="Users can't attach files">
     Check that **File analysis** is on under **Capabilities** and in the user's plan, with an up-to-date snapshot.
+
+    If **Upload** in the **+** menu is greyed out with **This model can't read files.**, the selected model can't use tools or see images. Choose another model.
   </Accordion>
   <Accordion title="A file is rejected as too large">
     Raise **Max file size (MB)**, or PHP's `upload_max_filesize` and `post_max_size` if the setting is empty or higher than them.
