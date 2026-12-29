@@ -160,7 +160,7 @@ Chat generation streams its output as [Server-Sent Events](https://developer.moz
     The response contains the conversation `id`.
   </Step>
   <Step title="Send a message and read the stream">
-    `POST /api/ai/conversations/{id}/messages` requires `model`, a model key that the workspace's plan allows. It usually includes `content` too. Optional fields include `assistant_id`, `parent_id`, `reasoning`, `references` (see [its format](/versioning/release-notes#new-options-in-the-user-api)), and uploaded `files[]` when you send `multipart/form-data`.
+    `POST /api/ai/conversations/{id}/messages` requires `model`, a model key that the workspace's plan allows. It usually includes `content` too. Optional fields include `assistant_id`, `parent_id`, `reasoning`, `references` and `comments` (see [their format](/versioning/release-notes#new-options-in-the-user-api)), `quote`, and uploaded `files[]` when you send `multipart/form-data`.
   </Step>
 </Steps>
 

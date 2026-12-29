@@ -1,7 +1,7 @@
 ---
 title: References in Chat
 sidebarTitle: References in Chat
-description: 'Users can point a chat message at other chats, messages, sources, Canvas documents, transcripts and images. How to add a reference, what the model gets, and who can reference what.'
+description: 'Users can point a chat message at other chats, messages, sources, Canvas documents, transcripts and images. How to add a reference, what the model gets, who can reference what, and how to reply to selected text.'
 ---
 
 import Support from '/snippets/support.mdx';
@@ -11,6 +11,8 @@ import Support from '/snippets/support.mdx';
 A chat message can refer to something made elsewhere in the app: an earlier chat, one answer from it, a source, a Canvas document, a transcript or an image. The model gets a copy of it with the message, so the user doesn't have to paste the text or upload the file again.
 
 There is nothing for you to turn on. What users can reference depends on the features you offer.
+
+To ask about a part of an answer or of a Canvas document, users can select it instead. See [Replying to selected text](#replying-to-selected-text).
 
 {/* SCREENSHOT: Message box with three reference chips (a chat, a source and an image) above a typed question
 <Frame><img src="https://cdn.aikeedo.com/docs/v6.0/chat-references.png" alt="Message box with a chat, a source and an image added as references" /></Frame> */}
@@ -30,7 +32,7 @@ Videos, voice-overs and files under **Uploads** can't be referenced. To referenc
 
 ## Adding a reference
 
-A message can have up to 10 references. They appear as chips above the text, and the **×** on a chip removes it. There are four ways to add one:
+A message can have up to 10 references. Each one is a chip above the text, with its name and, on a second line, its type. The **×** on a chip removes it. There are four ways to add one:
 
 - **Type `@`** at the start of a word in the message box. A window opens to find the item.
 - **Choose From library** in the **+** menu of the message box. It opens the same window.
@@ -92,6 +94,34 @@ Items in another workspace can't be referenced, not even the user's own or publi
 <Warning>
   An answer can repeat what is in a reference. Before sharing a chat, users should check its answers for anything that others shouldn't read.
 </Warning>
+
+## Replying to selected text
+
+A message can also reply to passages of the AI's answers and of Canvas documents, each with its own comment. This way one message can ask about several parts of an answer, or for several changes to a document.
+
+<Steps>
+  <Step title="Select the text">
+    In an answer, select the text and click **Reply**. In a Canvas document, just select the text. This works in the side panel and in the chat, when **Canvas** is on.
+  </Step>
+  <Step title="Add a comment, or leave it empty">
+    A small box opens next to the text. Type a comment if you want one, then press `Enter`. `Esc` closes the box without adding the passage.
+  </Step>
+  <Step title="Repeat for other passages">
+    There is no limit on their number, and they don't count toward the 10 references.
+  </Step>
+  <Step title="Send the message">
+    A passage is enough to send a message. No text is needed.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: An answer with two highlighted, numbered passages, and their two chips in the message box
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/chat-reply-comments.png" alt="Two numbered passages highlighted in an answer, each with a chip in the message box" /></Frame> */}
+
+Until the message is sent, the passages stay highlighted and numbered in the text, and each has a chip in the message box, next to the references. Click a chip to read the passage in full, find it in the text, edit its comment or remove it.
+
+The sent message shows the same chips, and a click opens the passage and its comment. They can't be changed there, and editing the message keeps them.
+
+The model gets each passage together with its comment. Like references, they count as input.
 
 ## Message actions
 
