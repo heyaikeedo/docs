@@ -47,7 +47,7 @@ Clicking an alert opens the item. Alerts show the app icon from the [PWA setting
 ### Requirements
 
 - **HTTPS.** Browsers only allow alerts on secure sites.
-- **A supporting browser.** Current desktop browsers support them. On iPhone and iPad, alerts work only once the app is added to the Home Screen as a [PWA](/website-basics/pwa). Where alerts aren't supported, users still get notifications under the bell.
+- **A supporting browser.** Current desktop browsers support them. On iPhone and iPad, alerts work only once the app is [added to the Home Screen](/website-basics/pwa#iphone-and-ipad), and their settings tell them how. Where alerts aren't supported, users still get notifications under the bell.
 - **Cron or a background worker.** Alerts are sent as [background jobs](/advanced/queue), so they arrive within a minute with cron alone, or at once with a worker.
 
 There is nothing else to set up. The keys browsers need to accept alerts from your site are created the first time a user allows alerts, and stored in your database.

@@ -65,13 +65,34 @@ Maskable icons adapt to different device requirements by allowing the icon to fi
 
 After configuring all the settings, click the "Save changes" button at the bottom of the page to apply your PWA configuration.
 
+## How Users Install the App
+
+Installing is optional, and the app never interrupts users to suggest it. With the PWA enabled, users find it under **Settings → General** in the app.
+
+### Chrome and Edge
+
+Under **Preferences**, users click **Install** next to **Install app**, then confirm in the browser's own dialog. The row shows only while the browser offers to install the app, so it is missing in browsers that don't support this and once the app is installed.
+
+### iPhone and iPad
+
+[Browser alerts](/advanced/notifications#browser-alerts) work on iPhone and iPad only after the app is added to the Home Screen. In a browser tab, the **Browser alerts** row under **Notifications** explains this to users:
+
+1. Open the browser's **Share** menu.
+2. Choose **Add to Home Screen**.
+3. Open the app from the Home Screen, and sign in if asked.
+4. Go to **Settings → General → Notifications** and click **Allow** next to **Browser alerts**.
+
+<Note>
+Set **Display** to **Standalone** or **Fullscreen** if your users want alerts on iPhone and iPad. With **Minimal**, some iOS versions open the app in a browser tab, where alerts don't work.
+</Note>
+
 ## Testing Your PWA
 
 After configuring PWA settings, test the installation:
 
 1. Visit your site on a mobile device or Chrome on desktop
-2. Look for the "Install" or "Add to Home Screen" prompt
-3. Install the PWA and verify the icon, name, and colors appear correctly
+2. Install it as described in [How users install the app](#how-users-install-the-app)
+3. Verify the icon, name, and colors appear correctly
 
 ## Related Guides
 
