@@ -67,20 +67,33 @@ After configuring all the settings, click the "Save changes" button at the botto
 
 ## How Users Install the App
 
-Installing is optional, and the app never interrupts users to suggest it. With the PWA enabled, users find it under **Settings → General** in the app.
+Installing is optional, and the app never opens a popup to suggest it. With the PWA enabled, users find it in the places below.
 
 ### Chrome and Edge
 
-Under **Preferences**, users click **Install** next to **Install app**, then confirm in the browser's own dialog. The row shows only while the browser offers to install the app, so it is missing in browsers that don't support this and once the app is installed.
+Users start the installation in one of two places, then confirm in the browser's own dialog:
+
+- **Install app** in the account menu.
+- **Settings → General → Preferences → Install app → Install**.
+
+Both show only while the browser offers to install the app, so they are missing in browsers that don't support this and once the app is installed.
 
 ### iPhone and iPad
 
-[Browser alerts](/advanced/notifications#browser-alerts) work on iPhone and iPad only after the app is added to the Home Screen. In a browser tab, the **Browser alerts** row under **Notifications** explains this to users:
+[Browser alerts](/advanced/notifications#browser-alerts) work on iPhone and iPad only after the app is added to the Home Screen. In a browser tab, the app tells users so in three places:
+
+- A hint at the top of the bell's list, which users can dismiss.
+- The *You can leave this page* notice, shown while a reply or generation is running.
+- **Settings → General → Notifications → Browser alerts**.
+
+To get alerts, users follow these steps:
 
 1. Open the browser's **Share** menu.
 2. Choose **Add to Home Screen**.
 3. Open the app from the Home Screen, and sign in if asked.
 4. Go to **Settings → General → Notifications** and click **Allow** next to **Browser alerts**.
+
+These hints don't show when **Browser alerts** are turned off for the whole site.
 
 <Note>
 Set **Display** to **Standalone** or **Fullscreen** if your users want alerts on iPhone and iPad. With **Minimal**, some iOS versions open the app in a browser tab, where alerts don't work.
