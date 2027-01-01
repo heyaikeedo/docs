@@ -75,6 +75,16 @@ If you override `templates/app/chat.twig` or `snippets/cards/message.twig`, upda
 
 If you override `snippets/canvas-comment-box.twig`, it is no longer used. Move your changes to `snippets/comment-box.twig`.
 
+#### Deep Research in chat
+
+Users can ask for a report researched on the web, with sources. It is off for your site and in every plan until you turn it on, because a report costs far more than a reply and keeps a PHP process busy for minutes. See [Deep Research](/advanced/deep-research).
+
+If you override `templates/app/chat.twig` or `snippets/cards/message.twig`, update both copies from the new originals to show it.
+
+#### Slow searches and pages are given up after 45 seconds
+
+A web search or page that doesn't answer used to hold up a chat reply for up to 10 minutes. Now it is given up after 45 seconds, and the model goes on without it. A search that is cut off isn't charged. The same limit applies to links added to sources, so a very large file on a slow server can fail there. Upload the file instead.
+
 #### New options in the User API
 
 Existing requests and responses stay the same. New options:
@@ -87,6 +97,8 @@ Existing requests and responses stay the same. New options:
 - `GET /api/search/messages` finds chats by the text of their messages. It takes `query`, `limit` from 1 to 25 (default 5) and `starting_after`, and returns the newest matching message of each chat, with an excerpt and a link to it. `query` needs at least three characters, or two in Chinese, Japanese and Korean.
 - `POST /api/ai/conversations/{id}/messages` accepts `references`, up to 10 items to [reference](/advanced/chat-references), as a list: `"references": [{"type": "source", "id": "SOURCE_ID"}]`. In a `multipart/form-data` request, send the list as a string of JSON. Each item has a `type` (`conversation`, `message`, `artifact`, `transcription`, `image` or `source`) and an `id`. A `message` also needs its `conversation_id`. The message returns them in `parts`, with the type `reference`.
 - `POST /api/ai/conversations/{id}/messages` accepts `comments`, the passages the message [replies to](/advanced/chat-references#replying-to-selected-text), as a list: `"comments": [{"text": "The passage", "comment": "Make this shorter"}]`. In a `multipart/form-data` request, send the list as a string of JSON. `comment` is optional. For a passage of a Canvas document, add its `artifact_id` and `artifact_title`. The message returns the list in `comments`. `quote` is the older form, a string with a single passage, sent along with `content`. If you send both, `quote` becomes the first of the `comments`.
+- `POST /api/ai/conversations/{id}/messages` accepts `research`. Set it to `true` to get a [Deep Research](/advanced/deep-research) report. The stream stays open for minutes, and reports progress in `tool-result` events of the `deep_research` tool.
+- `POST /api/ai/conversations/{id}/messages/{message_id}/stop` ends a research run early. `message_id` is the assistant message. With `"write_up": true`, the report is written from what was found so far. Other replies are not affected.
 - `GET /api/references/{type}/{id}` tells whether the user can reference an item, and returns its title. For a `message`, add `conversation_id` to the query.
 
 #### Plugins that use shared libraries

@@ -1,0 +1,150 @@
+---
+title: Deep Research
+sidebarTitle: Deep Research
+description: 'Let users ask for a report researched on the web, with sources. How to turn Deep Research on, what a report costs, how many your server can run at once, and what users see.'
+---
+
+import Support from '/snippets/support.mdx';
+
+## Introduction
+
+With **Deep Research**, a chat message gets a researched report instead of a normal reply. The model looks into the question on the web in several steps, then writes a report that links to its sources.
+
+A report takes a few minutes and many model calls, so it costs far more than a reply. That is why Deep Research is off by default, both for your site and in every plan.
+
+{/* SCREENSHOT: A finished report in the side panel, next to the chat with its card
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/deep-research-report.png" alt="Deep Research report open next to the chat" /></Frame> */}
+
+## How it works
+
+Deep Research works the way a person would: it lists the smaller questions first, then looks into them one by one.
+
+1. **Plan.** The model splits the question into parts. "Compare Redis and Memcached for a small app" could become features, persistence and hosting.
+2. **Research.** For each part, it searches the web, opens pages and writes short notes.
+3. **Check.** If something important is missing, it can add one more part.
+4. **Report.** It writes the report from the notes.
+
+Only the notes go from one step to the next, not every page that was read. This keeps the cost down.
+
+The plan and the report take the chat so far into account. Each part gets the user's message and its own task, and can only search the web and open pages. Sources, connectors and memory aren't searched.
+
+## Turning it on
+
+<Steps>
+  <Step title="Set up web search">
+    Turn on **Web search** and choose a **Search provider**. See [Web Search & Web Pages](/advanced/web-search-and-reading). Turn on **Web browsing** too, so that Deep Research can open the pages it finds.
+
+    OpenAI, Claude and Grok models can also search without a provider, when **Built-in web search** is on in the settings of OpenAI, Anthropic or xAI.
+  </Step>
+  <Step title="Turn on Deep Research">
+    Go to **Settings → Features → Chat**. In the **Capabilities** section, turn on **Deep Research**. A warning icon next to it means that **Web search** is off.
+  </Step>
+  <Step title="Choose a search model">
+    In the **Deep Research** section, pick a small, inexpensive **Search model**. See [Settings](#settings).
+  </Step>
+  <Step title="Add it to your plans">
+    Open each plan that should have it and turn on **Deep Research**. To apply the change to current subscribers, save with **Update snapshots**. See [Plans, Snapshots & Subscriptions](/billing/plans-snapshots-subscriptions).
+  </Step>
+</Steps>
+
+<Check>
+  A telescope button appears in the message box of the chat. Users whose plan doesn't include Deep Research see it too, and are offered an upgrade when they click it. Guests don't see it.
+</Check>
+
+## Settings
+
+These are in the **Deep Research** section of **Settings → Features → Chat**:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Search model** | The model that searches and reads pages, which is most of the cost. The user's model still plans the research and writes the report. | Same as the chat |
+| **Parts per report** | The most parts a question is split into, from 1 to 10. The model uses fewer when it can. | 5 |
+| **Search rounds per part** | How many times the model can search or open pages for one part, from 1 to 15. More finds more, and costs more. | 5 |
+| **Reports at the same time** | How many reports your site works on at once. Each user can run one at a time. | 2 |
+
+<Tip>
+  With a search model set, users can start Deep Research from any chat model. Without one, the chat's own model has to search, so it only works with models that support tool calling or have a built-in web search.
+</Tip>
+
+### How many reports at the same time
+
+Each report keeps one PHP process busy until it is done. When all of them are busy, your site stops answering. Keep **Reports at the same time** well below the number of PHP processes your server has, which is `pm.max_children` in PHP-FPM.
+
+Reports are counted on each server. If your site runs on several web servers, each one takes up to this number.
+
+If you set `request_terminate_timeout` in PHP-FPM, make it longer than your longest reports take. PHP-FPM ends any request that runs past it, including a report.
+
+## What users see
+
+### Asking for a report
+
+The user clicks the telescope button, types a question and sends it. The button applies to one message and turns itself off afterwards.
+
+The reply starts with a sentence on what the model will look into, and a small card with the current part, the time so far and a ring that fills as parts are done. Clicking the card lists the searches and pages.
+
+Users don't have to wait. They can leave the page, and get a [notification](/advanced/notifications) when the report is ready.
+
+If the model decides that a message needs no research, such as a greeting, it replies as usual.
+
+### Reading the report
+
+When the report is ready, the chat shows the short answer, and the card opens the full report in a side panel. On large screens, the panel opens by itself.
+
+- **Links** in the text are numbered and match the list of **Sources** at the end.
+- **Contents** jumps to a section, and the line below it shows what was searched and read.
+- **Copy** copies the report. The menu next to it downloads it as Word, HTML, Markdown or plain text.
+- **Selecting text** lets the user ask about a passage. See [Replying to selected text](/advanced/chat-references#replying-to-selected-text).
+
+The panel doesn't need **Canvas**. In a shared chat there is no panel, and the whole report is in the chat.
+
+<Note>
+  Reports are written by AI and can be wrong, even with sources. Users should open the linked pages before relying on a claim.
+</Note>
+
+### Stopping early
+
+**Stop** on the card ends the research. Once something has been found, it offers two choices:
+
+| Choice | What happens |
+| --- | --- |
+| **Write the report now** | Ends the searching and writes the report from what was found so far. The report says what it doesn't cover. Writing it uses some more credits. |
+| **Stop without a report** | Ends the run. Only what was used so far is charged. |
+
+### Running it again
+
+Regenerating a report, or editing the message it answers, starts the research from the beginning at full cost. The user is asked to confirm first.
+
+## Credits
+
+A report has no fixed price. It costs what its steps use: the tokens of both models, plus the web searches and any pages read by a paid reader, at the rates on your [Credit pricing](/billing/credit-pricing) page. To see what to expect, run a few typical questions yourself. Unless your site uses session-based usage, the credits are shown under each reply.
+
+- **Before the run**, the workspace's balance must cover an estimate for three parts and the report. If it doesn't, the message isn't sent.
+- **During the run**, each step is charged when it ends. A run that is stopped or fails is charged only for what it used.
+- **If credits run low**, the research ends early. The report is still written, and says that credits ran low and what it doesn't cover.
+
+To make reports cheaper, choose a small **Search model** first. Then lower **Search rounds per part** and **Parts per report**.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The telescope button is missing">
+    Check that **Deep Research** and **Web search** are both on under **Capabilities**, and that a **Search provider** with an API key is set or that **Built-in web search** is on for a provider and has a price.
+  </Accordion>
+  <Accordion title="A user is asked to upgrade, but their plan includes Deep Research">
+    Their subscription still uses the plan as it was before. Open the plan and save it with **Update snapshots**.
+  </Accordion>
+  <Accordion title="“This model can’t search the web, so Deep Research doesn’t work with it.”">
+    The chat's model can't call tools and has no built-in web search. Choose a **Search model**, and Deep Research works with every chat model.
+  </Accordion>
+  <Accordion title="“Too many people are using Deep Research right now.”">
+    Your site is already working on as many reports as **Reports at the same time** allows. Raise it only if your server has enough PHP processes. See [How many reports at the same time](#how-many-reports-at-the-same-time).
+  </Accordion>
+  <Accordion title="“You already have a Deep Research running.”">
+    Each user can run one report at a time, in any chat. They can wait for it or stop it.
+  </Accordion>
+  <Accordion title="The research ends with an error and no report">
+    The searches failed, so there was nothing to write about. Check the API key and the balance of your search provider, then try a question with plain web search. If only some parts fail, the report is still written and names them.
+  </Accordion>
+</AccordionGroup>
+
+<Support />
