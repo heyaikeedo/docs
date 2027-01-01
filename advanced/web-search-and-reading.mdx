@@ -30,7 +30,7 @@ For a longer report from many pages, see [Deep Research](/advanced/deep-research
 4. Open each plan that should have it and turn on **Web search**. To apply the change to current subscribers, save with **Update snapshots**. See [Plans, Snapshots & Subscriptions](/billing/plans-snapshots-subscriptions).
 
 <Note>
-  Web search is unavailable until a provider is selected and its API key is set. The **Web search** toggle shows a warning icon while either is missing.
+  Web search is unavailable until a provider is selected and its API key is set. The **Web search** toggle shows a warning icon while either is missing. The exception is models with their own search. See [Built-in web search](#built-in-web-search).
 </Note>
 
 ### Settings
@@ -47,6 +47,31 @@ For most questions, titles and snippets are enough. When the model needs details
 
 - **Perplexity** returns page excerpts itself.
 - **Jina** and **Serper** return snippets only. The top three result pages are then opened with the [web page reader](#web-page-reader), and the search result size is shared between them.
+
+### Built-in web search
+
+From v6.0, OpenAI, Claude and Grok models can search the web themselves, in place of your search provider. All other models keep using the provider. Users see no difference: searches show as the same steps in the chat, and your plans have one **Web search** switch for both.
+
+You turn it on for each provider:
+
+1. Check that **Web search** is on under **Capabilities** and in your plans, as described in [Turning it on](#turning-it-on).
+2. Open the provider's settings: **Settings → OpenAI**, **Settings → Anthropic / Claude AI** or **Settings → xAI / Grok**.
+3. In the **Web search** section, turn on **Built-in web search**. The line below it shows what each search costs in credits.
+
+It is on by default on new installations. On sites updated from an earlier version, it is off until you turn it on.
+
+Which one to use depends on the models you offer:
+
+- **Only OpenAI, Claude and Grok models:** you can leave the **Search provider** empty and need no extra API key.
+- **Other models too**, such as Gemini: also choose a **Search provider**, or those models can't search.
+
+Good to know:
+
+- **Results per search** and **Search result size** apply only to the search provider. With built-in search, the AI provider decides how much the model reads, and that text is charged as input tokens.
+- OpenAI and Claude models are limited to 5 searches per message. Grok can go past that. In [Deep Research](/advanced/deep-research), **Search rounds per part** sets the limit instead.
+- Grok sometimes leaves out the links to its sources, and its answer then shows none.
+
+If you add an OpenAI, Claude or Grok model yourself, turn on **Built-in web search** in its **Capabilities** tab if it can search. See [Models](/advanced/models#capabilities).
 
 ## Web browsing
 
@@ -88,8 +113,11 @@ Each provider has its own rate on the [Credit pricing](/billing/credit-pricing) 
 | Serper API | search |
 | Jina Search | search |
 | Perplexity Search, Perplexity Search (fast) | search |
+| OpenAI Web Search, Claude Web Search, Grok Web Search (from v6.0) | search |
 | Jina Reader | token read |
 | Cloudflare Browser Rendering | page |
+
+OpenAI, Claude and Grok Web Search are the rates for [built-in web search](#built-in-web-search), on top of the reply's tokens. Grok also counts each page it opens as a search. If one of these has no price, that provider's models use your search provider instead.
 
 Pages read on your server are not charged. With **Use only as fallback** on, users pay for a reader only when it was needed. See [Unified Credit System](/billing/unified-credit-system).
 
@@ -98,6 +126,12 @@ Pages read on your server are not charged. With **Use only as fallback** on, use
 <AccordionGroup>
   <Accordion title="Web search is not available in chat">
     Check that a **Search provider** is selected and its API key is saved, that **Web search** is on under **Capabilities**, and that the user's plan includes it with an up-to-date snapshot.
+  </Accordion>
+  <Accordion title="Built-in web search is on, but the model uses the search provider">
+    Check that the provider's search has a price. Its settings page shows a warning with **Set price** if it doesn't. For a model you added yourself, also check that **Built-in web search** is on in its **Capabilities** tab. A model that another provider serves, such as GPT OSS on Groq, always uses the search provider.
+  </Accordion>
+  <Accordion title="Claude replies fail when built-in web search is on">
+    Web search may be turned off for your organization in the Claude Console. Turn it on in the Console's [capability settings](https://platform.claude.com/settings/capabilities), or turn off **Built-in web search** in Aikeedo.
   </Accordion>
   <Accordion title="Web search stopped working after updating to v5.2">
     The capability was renamed in v5.2 and its old settings were not carried over. Turn it on again, choose a provider, and enable it in each plan with **Update snapshots**.

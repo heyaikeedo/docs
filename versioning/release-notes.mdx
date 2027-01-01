@@ -75,6 +75,10 @@ If you override `templates/app/chat.twig` or `snippets/cards/message.twig`, upda
 
 If you override `snippets/canvas-comment-box.twig`, it is no longer used. Move your changes to `snippets/comment-box.twig`.
 
+#### Models can search the web themselves
+
+OpenAI, Claude and Grok models can use their own web search in place of your search provider. Nothing changes on your site until you turn on **Built-in web search** in the settings of OpenAI, Anthropic or xAI. Each search is then charged at its own rate, on top of the reply's tokens. See [Built-in web search](/advanced/web-search-and-reading#built-in-web-search).
+
 #### Deep Research in chat
 
 Users can ask for a report researched on the web, with sources. It is off for your site and in every plan until you turn it on, because a report costs far more than a reply and keeps a PHP process busy for minutes. See [Deep Research](/advanced/deep-research).
