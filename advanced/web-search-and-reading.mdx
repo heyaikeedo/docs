@@ -15,6 +15,8 @@ Chat has two web capabilities:
 
 Both are set up under **Settings → Features → Chat**. You choose who runs the search and who reads the pages, and how much of each result goes to the model. Smaller results cost less input, so these limits keep web-enabled chats affordable.
 
+For a longer report from many pages, see [Deep Research](/advanced/deep-research).
+
 ## Web search
 
 ### Turning it on
@@ -70,6 +72,8 @@ When you choose Jina or Cloudflare, **Use only as fallback** appears, and it is 
 - **Off:** every page goes to the selected reader first, and your server reads it only if that fails.
 
 The same reader opens result pages for web search.
+
+From v6.0, a search or a page that takes longer than 45 seconds is given up, and the model goes on without it.
 
 <Note>
   Links must point to public websites. Addresses on `localhost`, private networks or cloud metadata endpoints are refused, including through redirects, before any page is fetched or sent to a reader.
