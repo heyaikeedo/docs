@@ -274,6 +274,7 @@ On versions before 5.3 the variable is undefined, so guard it as above. Themes g
     <ResponseField name="tools" type="object">Tool switches, keyed by capability.</ResponseField>
     <ResponseField name="assistants" type="array | null">Allowed assistants; `null` means all.</ResponseField>
     <ResponseField name="presets" type="array | null">Allowed templates; `null` means all.</ResponseField>
+    <ResponseField name="skills" type="object">`catalogue`, the allowed catalogue skills by slug (`null` means all), and `custom_cap`, how many skills a workspace can make (`null` means unlimited).</ResponseField>
     <ResponseField name="extensions" type="object">Per-plan settings added by plugins, keyed by extension.</ResponseField>
   </Expandable>
 </ResponseField>

@@ -1,9 +1,9 @@
 ---
 title: Starter Content
-description: 'Import the AI models, LLM servers, Writer templates, image and video templates and scheduled task templates that ship with Aikeedo, during installation, from the admin area or from the command line.'
+description: 'Import the AI models, LLM servers, Writer templates, image and video templates, scheduled task templates and skills that ship with Aikeedo, during installation, from the admin area or from the command line.'
 ---
 
-Aikeedo ships with a catalog of AI models, ready-made OpenAI-compatible LLM servers, templates and the categories they are filed under. You can bring them in while installing, and import or refresh them at any time afterwards.
+Aikeedo ships with a catalog of AI models, ready-made OpenAI-compatible LLM servers, templates and the categories they are filed under, and skills for the chat. You can bring them in while installing, and import or refresh them at any time afterwards.
 
 ## What ships with Aikeedo
 
@@ -11,11 +11,12 @@ Aikeedo ships with a catalog of AI models, ready-made OpenAI-compatible LLM serv
 | --- | --- | --- |
 | LLM servers | `llm-servers` | OpenAI-compatible providers such as Groq, OpenRouter and Together AI, ready for your API key |
 | Models | `models` | Models for the built-in integrations, and for the LLM servers and Ollama |
-| Categories | `categories` | Groups the Writer templates and scheduled task templates are filed under |
+| Categories | `categories` | Groups the Writer templates, scheduled task templates and skills are filed under |
 | Writer templates | `writer-templates` | 137 prompt templates for the Writer tool |
 | Image templates | `image-templates` | 39 starting points for Imagine, with preview artwork |
 | Video templates | `video-templates` | 24 starting points for Video, with preview artwork |
 | Scheduled task templates | `routine-templates` | 10 suggestions offered when users create a [scheduled task](/advanced/scheduled-tasks), in the Productivity and Personal categories |
+| Skills | `skills` | 6 [skills](/advanced/skills#starter-skills) for the chat, such as a client report or a support reply |
 
 Sets are always imported in this order. LLM servers come before models because a server's models can only be imported once the server exists, and categories come before Writer templates and scheduled task templates because templates reference them.
 
@@ -43,10 +44,10 @@ Go to **Settings → Starter content**. Each set shows how many of its entries a
 
 The result of each import appears as a notification.
 
-Importing is safe to repeat. Every shipped entry has a fixed ID:
+Importing is safe to repeat. Every shipped entry has a fixed ID, or a fixed slug if it is a skill:
 
 - Templates and categories you already have are updated in place instead of duplicated, and entries you have reordered keep their position and artwork.
-- Models and LLM servers you already have are left as they are. Only missing ones are added.
+- Models, LLM servers and skills you already have are left as they are, with any changes you made. Only missing ones are added.
 
 <Tip>
   Image and video templates upload their preview artwork to your storage
@@ -73,6 +74,12 @@ If you already added a server by hand at the same address, it counts as imported
 Models for [Ollama](/integrations/ollama) work the same way, but they become available once the Ollama integration is set up instead of after an import.
 
 The catalog doesn't include models that the built-in integrations already offer, such as OpenAI, Anthropic, Cohere and xAI models. See [OpenAI API-Compatible Servers](/integrations/openai-api-compatibility) for adding other providers by hand.
+
+## Skills
+
+Imported skills are active, but off for each user until they turn them on. To turn one on for everybody, edit it on the **Skills** page and turn on **On for everyone**. Users see skills only when the feature is on and their plan includes them. See [Turning skills on](/advanced/skills#turning-skills-on).
+
+A skill you deleted counts as missing, so **Import everything** adds it again. To keep a skill out of use, switch it off instead.
 
 ## From the command line
 
