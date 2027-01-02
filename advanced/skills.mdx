@@ -171,7 +171,7 @@ The form opens filled in, and nothing is saved until the user saves it. Files th
 | Length of a reference file | 200,000 characters |
 | All reference files together | 1,000,000 characters |
 
-Reference files can be text (`.txt`, `.md`, `.csv`, `.tsv`, `.json`, `.xml`, `.yaml`, `.html`) or documents (`.pdf`, `.doc`, `.docx`, `.odt`, `.rtf`, `.xlsx`, `.ods`, `.pptx`). Only the text of a document is kept.
+Reference files can be text (`.txt`, `.md`, `.csv`, `.tsv`, `.json`, `.xml`, `.yaml`, `.html`) or documents (`.pdf`, `.doc`, `.docx`, `.odt`, `.rtf`, `.xlsx`, `.ods`, `.pptx`). Only the text of a document is kept. Images, audio, video and other types can't be added.
 
 <Warning>
   Scripts are never kept or run. A skill made for an app that runs code can be imported, but the steps that need its scripts may not work.
@@ -206,6 +206,12 @@ There is no separate charge for a skill. Its text counts as input, like text the
   </Accordion>
   <Accordion title="The AI doesn’t open a skill">
     Check that the skill is on and that the model supports tool calling. Then make **When to use it** more specific, with the words users type. To use the skill in any case, pick it with **Use a skill**.
+  </Accordion>
+  <Accordion title="“No text could be read from the file”">
+    There are two common causes:
+
+    - **The file is a scan.** A scanned PDF holds pictures of pages, not text. Upload a version with text you can select, or put the text in a `.txt` or `.md` file.
+    - **A text file isn't saved as UTF-8.** This can happen with a CSV file from a spreadsheet app. In Excel, save it as **CSV UTF-8**.
   </Accordion>
   <Accordion title="“Archives cannot be opened on this server”">
     PHP's `zip` extension is missing. Install it, or upload the `SKILL.md` file on its own. See [Server requirements](/overview/server-requirements).
