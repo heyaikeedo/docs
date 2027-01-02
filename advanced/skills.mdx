@@ -1,0 +1,215 @@
+---
+title: Skills
+sidebarTitle: Skills
+description: 'Let users save instructions that the AI follows when a task calls for them, such as how a client report is laid out. How to turn skills on, offer ready-made ones, import SKILL.md files and limit them by plan.'
+---
+
+import Support from '/snippets/support.mdx';
+
+## Introduction
+
+A **skill** tells the AI how to do one kind of task: how a client report is laid out, how your team answers customers, what to look for in a contract. Users write it once, and the AI follows it whenever a task calls for it, in any chat.
+
+A skill has four parts:
+
+| Part | What it is for |
+| --- | --- |
+| **Name** | What users see. Up to 64 characters |
+| **When to use it** | What the skill does and when to use it. The AI decides by this text whether to open the skill. Up to 1,024 characters |
+| **Instructions** | The steps, the format and the rules. Up to 40,000 characters |
+| **Reference files** | Examples, templates or facts that the AI opens only when it needs them. Optional |
+
+Skills are text only. They can't run code, and they give the AI no tools it doesn't already have.
+
+Skills and assistants are different. A chat uses one assistant, chosen by the user. It can use several skills, with or without an assistant, and the AI can open them by itself.
+
+{/* SCREENSHOT: The Skills page in the app on the Yours tab, with a few skills turned on
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/skills.png" alt="Skills page in the app with a list of the user's skills" /></Frame> */}
+
+### Where skills come from
+
+- **Catalogue skills** are ready-made skills you offer. You add them in the admin panel and choose which plans get them.
+- **Custom skills** are made by your users. They can keep a skill private or share it with their workspace.
+
+## Turning skills on
+
+Skills are off by default. Three switches must all be on for a user to use them:
+
+1. **The feature.** Go to **Settings → Features → Chat** and turn on **Skills** in the **Capabilities** section.
+2. **The plan.** Open a plan and turn on **Skills** under Capabilities. Then choose:
+   - **Library → Skills**: which catalogue skills the plan includes. Turn on **All skills** to include every active one, including those you add later.
+   - **Quota → Custom skills cap**: how many skills the members of a workspace can make, all together. Leave it blank for unlimited, or set it to `0` to allow only catalogue skills. Catalogue skills don't count.
+3. **The user.** Users can turn skills off for themselves under **Capabilities**, like any other chat capability.
+
+<Note>
+  Existing subscriptions keep the plan settings they were created with. After changing a plan, use **Update snapshots** to apply the change to current subscribers. See [Plans, Snapshots & Subscriptions](/billing/plans-snapshots-subscriptions).
+</Note>
+
+<Check>
+  **Skills** appears under Build in the app's sidebar, and **Use a skill** in the **+** menu of the message box.
+</Check>
+
+## Offering catalogue skills
+
+### Starter skills
+
+Aikeedo comes with six skills. Import them from **Settings → Starter content → Skills**:
+
+| Skill | What it writes |
+| --- | --- |
+| **Client report** | What was done in a period, what came of it and what happens next |
+| **Proposal** | An offer with deliverables, timeline, price and next step |
+| **Meeting notes to actions** | Decisions, action items with an owner and a due date, and open questions |
+| **Blog post from a brief** | A post, with a description for search results |
+| **Support reply** | A reply to a customer, with help for refunds, complaints and outages |
+| **Contract summary** | A contract in plain words, with deadlines and points to check |
+
+Edit them to fit your business. Importing again adds only the skills that are missing, and never overwrites your changes. See [Starter Content](/advanced/seed-data).
+
+### Adding your own
+
+<Steps>
+  <Step title="Open the form">
+    Go to **Skills** in the admin panel and click **Add skill**. To start from a file, click **Import**. See [Importing a skill](#importing-a-skill).
+  </Step>
+  <Step title="Describe the skill">
+    Fill in the name, **When to use it**, the instructions and any reference files. See [Writing a good skill](#writing-a-good-skill).
+  </Step>
+  <Step title="Set the slug">
+    The **Slug** identifies the skill in plans. It can't be changed later.
+  </Step>
+  <Step title="Choose who has it on">
+    Turn on **On for everyone** if members should have the skill until they turn it off. Otherwise they find it under **Discover** and turn it on themselves.
+  </Step>
+  <Step title="Save it and check your plans">
+    Plans with **All skills** get it at once. In other plans, select it under **Library → Skills**.
+  </Step>
+</Steps>
+
+Users see the name and description of a catalogue skill, but not its instructions or files.
+
+### Skills made by members
+
+The **Skills** list in the admin panel also shows the skills your users made. Filter by **Type** to see them. You can switch one off or delete it, but you can't read its instructions.
+
+## What users see
+
+### The Skills page
+
+**Skills** in the sidebar has three tabs:
+
+- **Yours**: the user's own skills.
+- **Workspace**: skills that teammates share.
+- **Discover**: catalogue skills in the user's plan.
+
+Each skill has a switch. The user's own skills start on. A teammate's skill starts off, so that the user can read what it tells the AI first. A user can have up to 30 skills on.
+
+Only the person who made a skill can edit it. The workspace owner can also delete skills shared in the workspace.
+
+### In chats
+
+The AI sees the name and description of each skill the user has on. When a request fits one, it opens the skill and follows it. The chat shows this as a step, **Used a skill**, with the skill's name.
+
+To choose a skill, the user clicks **+** in the message box and then **Use a skill**. The skill becomes a chip in the message, next to any [references](/advanced/chat-references). A message can have up to 3 skills, and they count toward its 10 references.
+
+What the user asks for in the chat comes before what a skill says.
+
+| Where | The AI opens skills by itself | The user can pick one |
+| --- | --- | --- |
+| Chats with a model that can use tools | Yes | Yes |
+| Chats with a model that can't use tools | No | Yes, without its reference files |
+| [Scheduled tasks](/advanced/scheduled-tasks) | Yes | No |
+| [Deep Research](/advanced/deep-research) | No | Yes, without its reference files |
+| [Private mode](/advanced/private-mode) | Yes | Yes |
+| Guest chats | No | No |
+
+{/* SCREENSHOT: Message box with a picked skill as a chip, and an answer above it with the "Used a skill" step
+<Frame><img src="https://cdn.aikeedo.com/docs/v6.0/skills-chat.png" alt="Chat with a skill picked for the next message" /></Frame> */}
+
+### Changing and deleting a skill
+
+A changed skill applies from the next time the AI opens it. A chat that has already opened the skill keeps what it read, and a message with a picked skill keeps the copy made when it was sent.
+
+Deleting a skill removes it for everyone who uses it. Existing chats stay as they are. When a user's account is deleted, their skills are deleted too, including shared ones.
+
+## Writing a good skill
+
+- **Say when to use it.** The AI chooses by **When to use it** alone. "Writes our monthly client report. Use it when asked for a report, a summary of results or a client update" works. "Reports" doesn't.
+- **Keep one skill to one kind of task.** Two short skills work better than a long one that covers both.
+- **Describe the result.** List the sections in order, the length and the tone, and say what to leave out.
+- **Say what to do when something is missing**, such as asking once or marking the gap.
+- **Move what is rarely needed to a reference file**, and name the file in the instructions: "For refunds, read `refunds.md`."
+
+Smaller models follow a skill less closely than larger ones. Try an important skill with the models you offer.
+
+## Importing a skill
+
+Users and admins can import skills in the open [Agent Skills](https://agentskills.io) format, which other AI apps use too. Click **Import** on the Skills page and upload one of these:
+
+- a `SKILL.md` file
+- a `.zip` or `.skill` archive with a `SKILL.md` at the top or in a folder at the top
+
+`SKILL.md` starts with a name and a description between two lines of dashes. The instructions follow:
+
+```markdown SKILL.md
+---
+name: weekly-update
+description: Writes the weekly team update. Use it when asked for a weekly update or a summary of the week.
+---
+
+Write the update in three parts: done, next, blocked.
+Keep each part to five bullet points at most.
+```
+
+The form opens filled in, and nothing is saved until the user saves it. Files that can't be used are listed under **Left out**, with the reason.
+
+| Limit | Value |
+| --- | --- |
+| Upload | 10 MB |
+| Files in an archive | 100 |
+| Reference files in a skill | 20 |
+| Length of a reference file | 200,000 characters |
+| All reference files together | 1,000,000 characters |
+
+Reference files can be text (`.txt`, `.md`, `.csv`, `.tsv`, `.json`, `.xml`, `.yaml`, `.html`) or documents (`.pdf`, `.doc`, `.docx`, `.odt`, `.rtf`, `.xlsx`, `.ods`, `.pptx`). Only the text of a document is kept.
+
+<Warning>
+  Scripts are never kept or run. A skill made for an app that runs code can be imported, but the steps that need its scripts may not work.
+</Warning>
+
+## Credits
+
+There is no separate charge for a skill. Its text counts as input, like text the user types:
+
+- The list of skills that are on goes with every message. It takes up to about 2,000 tokens.
+- An opened or picked skill stays in the chat, so it counts for the messages that follow too.
+- Reference files count only when the AI reads them.
+
+## Privacy and security
+
+- **Shared chats.** People who open a shared chat see the names of the skills it used, not their instructions or files.
+- **Instructions aren't secret.** The AI reads them, so a user can ask it to repeat them, and an answer may quote them. Don't put passwords or keys in a skill.
+- **Skills from others.** A skill tells the AI what to do. Users should read a skill before they turn it on or import it. The owner of a shared skill can change it later, and its page shows when it was last updated.
+- **Approvals still apply.** A skill can't skip the approval of a [connector](/advanced/connectors) tool.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Users don’t see Skills in the sidebar">
+    Check that **Skills** is on under **Settings → Features → Chat**.
+  </Accordion>
+  <Accordion title="Use a skill can’t be clicked">
+    The text below it says why: the user's plan doesn't include skills, or the user turned them off under **Capabilities**. If you have just changed the plan, check that its snapshots are up to date.
+  </Accordion>
+  <Accordion title="A catalogue skill is missing for some users">
+    Check that the skill is active, that the plan includes it under **Library → Skills**, and that the subscription's snapshot is up to date.
+  </Accordion>
+  <Accordion title="The AI doesn’t open a skill">
+    Check that the skill is on and that the model supports tool calling. Then make **When to use it** more specific, with the words users type. To use the skill in any case, pick it with **Use a skill**.
+  </Accordion>
+  <Accordion title="“Archives cannot be opened on this server”">
+    PHP's `zip` extension is missing. Install it, or upload the `SKILL.md` file on its own. See [Server requirements](/overview/server-requirements).
+  </Accordion>
+</AccordionGroup>
+
+<Support />

@@ -122,6 +122,7 @@ Tasks can't be created in [private mode](/advanced/private-mode), or from inside
 - If a task came due several times while cron wasn't running, it runs once and then carries on from the current time. Missed runs are not repeated.
 - **Run now** queues a run straight away, whatever the schedule.
 - With **Auto**, the assistant isn't offered tools that would have to wait for the user. With **Ask**, a run can stop at **Needs your input**, and the user is notified to answer in the run's chat.
+- The assistant can open the [skills](/advanced/skills) the user has on. Users can't pick one for a task, but they can name it in the instructions.
 - [Connector](/advanced/connectors) tools set to **Needs approval** are skipped with **Auto**. The assistant is told which ones it can't use, and is instructed to say in the run's chat what it didn't do. Every connector tool starts at **Needs approval**, so to use one in an **Auto** task, the user sets it to **Always allow** in the connector's settings.
 - A paused task doesn't run until it is resumed. A task that runs once, or whose end date has passed, is **Ended** after its last run.
 
